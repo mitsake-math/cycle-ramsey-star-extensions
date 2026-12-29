@@ -1,0 +1,63 @@
+n=12 s=8 N=14
+order 1 ordinary orbits 1
+order 2 ordinary orbits 2
+order 3 ordinary orbits 4
+order 4 ordinary orbits 11
+order 5 ordinary orbits 34
+order 6 ordinary orbits 156
+order 7 ordinary orbits 1044
+order 8 ordinary orbits 6150
+order 9 ordinary orbits 36015
+order 10 ordinary orbits 206258
+order 11 ordinary orbits 1202662
+order 12 ordinary orbits 77984
+order 13 ordinary orbits 1435
+order 14 ordinary orbits 87
+partitions=1 orbits=1178
+j=0 labelled=80947776 orbits=87
+j=1 labelled=317841888 orbits=244
+j=2 labelled=487665360 orbits=345
+j=3 labelled=364800800 orbits=294
+j=4 labelled=135695560 orbits=149
+j=5 labelled=24312288 orbits=46
+j=6 labelled=2866864 orbits=11
+j=7 labelled=220220 orbits=2
+total=1414350756 orbits=1178 distinctF=5037579 shapes=35
+D=4 #types=1 #labelled=315315
+D=5 #types=30 #labelled=4720716
+D=6 #types=4 #labelled=1548
+F 6 1
+F 6 91 1-2
+F 6 1092 1-2 1-5
+F 6 364 1-2 1-5 2-5
+F 5 12012 1-2 1-5 2-5 5-6
+F 5 12012 1-2 1-5 5-6
+F 5 3003 1-2 5-6
+F 5 4004 1-5 2-5 5-6
+F 5 180180 1-2 0-3 0-4 0-13
+F 5 540540 1-2 0-3 0-4 3-4 0-13
+F 5 270270 1-2 0-3 0-4 3-4 0-13 3-13
+F 5 45045 1-2 0-3 0-4 3-4 0-13 3-13 4-13
+F 5 120120 0-3 0-4 0-13 1-13
+F 5 120120 0-3 0-4 3-4 0-13 1-13
+F 5 120120 0-3 0-4 3-4 0-13 1-13 3-13
+F 5 40040 0-3 0-4 3-4 0-13 1-13 3-13 4-13
+F 5 120120 0-3 0-4 0-13 1-13 3-13
+F 5 120120 0-3 0-4 0-13 1-13 3-13 4-13
+F 5 6006 0-3 0-4 3-4 0-13 3-13
+F 5 1001 0-3 0-4 3-4 0-13 3-13 4-13
+F 5 60060 1-2 0-3 0-4
+F 5 270270 1-2 0-3 0-4 1-13
+F 5 180180 1-2 0-3 0-4 3-4 1-13
+F 5 20020 1-2 0-3 0-4 3-4
+F 5 360360 1-2 0-3 0-4 3-4 5-13
+F 5 540540 1-2 0-3 0-4 3-13
+F 5 135135 1-2 0-3 0-4 3-13 4-13
+F 5 1081080 1-2 0-3 0-4 5-13
+F 5 120120 0-3 0-4 1-13 3-13
+F 5 120120 0-3 0-4 1-13 3-13 4-13
+F 5 3003 0-3 0-4 3-13 4-13
+F 5 60060 0-3 0-13 1-13 3-13 4-13
+F 5 45045 1-2 0-3 4-13
+F 5 10010 0-13 1-13 3-13 4-13
+F 4 315315 3-4 2-11 1-12 0-13

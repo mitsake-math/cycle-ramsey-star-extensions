@@ -1,0 +1,30 @@
+n=8 s=6 N=9
+order 1 ordinary orbits 1
+order 2 ordinary orbits 2
+order 3 ordinary orbits 4
+order 4 ordinary orbits 11
+order 5 ordinary orbits 34
+order 6 ordinary orbits 108
+order 7 ordinary orbits 392
+order 8 ordinary orbits 309
+order 9 ordinary orbits 24
+partitions=1 orbits=131
+j=0 labelled=113472 orbits=24
+j=1 labelled=306720 orbits=48
+j=2 labelled=279720 orbits=41
+j=3 labelled=91728 orbits=16
+j=4 labelled=5292 orbits=2
+total=796932 orbits=131 distinctF=10579 shapes=11
+D=4 #types=9 #labelled=10542
+D=5 #types=2 #labelled=37
+F 5 1
+F 5 36 0-3
+F 4 378 1-2 0-3
+F 4 252 1-2 2-4
+F 4 3780 1-2 0-3 0-8
+F 4 1260 1-2 0-3 1-8 2-8
+F 4 1260 1-2 0-3 4-8
+F 4 1512 1-2 0-8 1-8
+F 4 1512 1-2 0-8 1-8 2-8
+F 4 504 0-8 1-8 2-8
+F 4 84 1-2 1-8 2-8

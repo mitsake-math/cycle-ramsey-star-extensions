@@ -1,0 +1,11 @@
+n=3 s=3 N=5
+order 1 ordinary orbits 1
+order 2 ordinary orbits 2
+order 3 ordinary orbits 2
+order 4 ordinary orbits 3
+order 5 ordinary orbits 1
+partitions=1 orbits=1
+j=0 labelled=12 orbits=1
+total=12 orbits=1 distinctF=1 shapes=1
+D=4 #types=1 #labelled=1
+F 4 1

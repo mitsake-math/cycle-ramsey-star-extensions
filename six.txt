@@ -1,0 +1,4 @@
+3 Counter({'leaf': 3, 'bridgeless': 1}) 4 
+4 Counter({'leaf': 28, 'bridgeless': 10}) 38 
+5 Counter({'leaf': 475, 'bridgeless': 253}) 728 
+6 Counter({'leaf': 14646, 'bridgeless': 11968, 'bridge_no_leaf': 90}) 26704 {'leaf': 25132536, 'bridgeless': 20537088, 'bridge_no_leaf': 154440}

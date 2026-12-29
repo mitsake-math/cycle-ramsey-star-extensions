@@ -1,0 +1,14 @@
+n=5 s=4 N=6
+order 1 ordinary orbits 1
+order 2 ordinary orbits 2
+order 3 ordinary orbits 4
+order 4 ordinary orbits 8
+order 5 ordinary orbits 10
+order 6 ordinary orbits 2
+partitions=1 orbits=3
+j=0 labelled=100 orbits=2
+j=1 labelled=90 orbits=1
+total=190 orbits=3 distinctF=16 shapes=2
+D=4 #types=2 #labelled=16
+F 4 1
+F 4 15 0-3

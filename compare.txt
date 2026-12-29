@@ -1,0 +1,22 @@
+colouring search 6 6 {4: 2170, 5: 22}
+colouring search 7 6 {6: 46}
+colouring search 8 6 {4: 10542, 5: 37}
+colouring search 9 6 {4: 20220, 6: 46}
+colouring search 10 6 {4: 36300, 5: 56}
+colouring search 11 6 {4: 61765, 5: 67}
+colouring search 8 8 {4: 4725, 5: 343140, 6: 526}
+colouring search 10 8 {4: 51975, 5: 1439955, 6: 947}
+component check 6 6 {4: 2170, 5: 22}
+component check 8 6 {4: 10542, 5: 37}
+component check 12 6 {4: 100529, 5: 79}
+component check 8 8 {4: 4725, 5: 343140, 6: 526}
+component check 10 8 {4: 51975, 5: 1439955, 6: 947}
+component check 14 8 {4: 1351350, 5: 13014820, 6: 2361}
+component check 10 10 {5: 11475750, 6: 71606535, 7: 30538}
+component check 12 10 {5: 63648585, 6: 258121864, 7: 57891}
+component check 16 10 {5: 943311810, 6: 2030142210, 7: 162964}
+component check 12 12 {6: 5483177700, 7: 24342540222, 8: 3431605}
+component check 14 12 {6: 25592423220, 7: 79363364808, 8: 6709102}
+component check 18 12 {6: 326605723290, 7: 566648204661, 8: 20530819}
+Passed. 8 colour searches, 127 parameter-specific orbits, 1972539 labelled edge sets and 12 component checks.
+Connected on six specified vertices. Without leaves but with a bridge: 90 or 154440 on a 13-vertex host.
