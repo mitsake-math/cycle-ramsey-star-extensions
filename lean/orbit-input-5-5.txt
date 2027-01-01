@@ -1,0 +1,16 @@
+n=5 s=5 N=8
+order 1 ordinary orbits 1
+order 2 ordinary orbits 2
+order 3 ordinary orbits 4
+order 4 ordinary orbits 11
+order 5 ordinary orbits 19
+order 6 ordinary orbits 22
+order 7 ordinary orbits 8
+order 8 ordinary orbits 4
+partitions=1 orbits=6
+j=0 labelled=1190 orbits=4
+j=1 labelled=1120 orbits=2
+total=2310 orbits=6 distinctF=29 shapes=2
+D=5 #types=2 #labelled=29
+F 5 1
+F 5 28 6-7

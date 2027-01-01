@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,graphicx,xcolor,tikz,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{183249}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\newcommand{\shorttitle}{Star extensions with prescribed wild edges}
+\newcommand{\maintitle}{Star extensions of cycle Ramsey colourings\\with prescribed wild edges}
+\hypersetup{pdftitle={Star extensions of cycle Ramsey colourings with prescribed wild edges},pdfsubject={MSC 2020: 05C55, 05C38, 05C30},pdfauthor={m1tsake}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}\shorttitle}
+\fancyhead[R]{\small\color{sea}30 DEC 2026}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .5ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.8ex}{.6ex}
+\setlist{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom\widowpenalty=9000\clubpenalty=9000
+\theoremstyle{definition}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\bs}{\setminus}
+\newcommand{\cb}[2]{\binom{#1}{#2}}
+\newcommand{\sS}{\mathcal S}\newcommand{\sT}{\mathcal T}
+\newcommand{\A}{\mathrm{A}}\newcommand{\B}{\mathrm{B}}
+\newcommand{\yes}{\mathrel{\text{or}}}
+\renewcommand{\proofname}{Proof}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{sea}COMBINATORICS \quad / \quad PREPRINT \hfill m1tsake \hfill 30 DEC 2026}
+\par\vspace{3pt}\hrule
+\begin{center}\vspace{5pt}{\LARGE\bfseries\color{ink}\maintitle\par}\end{center}
+\noindent\textbf{Abstract.} At one vertex below the Ramsey number of $C_n$ versus $C_{2k}$, prescribe the graph $F$ of edges available in both colours. We determine the largest safe degree of a new vertex with singly coloured edges for $n\ge 2k\ge6$. If $n$ is odd and $n<3k$, precisely the prescriptions with at most one edge are feasible. Otherwise feasibility means that the graphic rank is below $k$, or equals $k$ and $F$ has a bridge. For odd $n\le3k$ and at most one prescribed edge the maximum is $2k$. In all other feasible cases it lies in $\{k,k+1,k+2\}$. Support size and two component tests determine the value. We classify the templates, count labelled prescriptions by degree and recover the ordinary star thresholds.
+\par\smallskip\noindent{\small\textbf{MSC 2020.} 05C55, 05C38, 05C30.\quad\textbf{Keywords.} Cycle Ramsey numbers, wild edges, star-critical Ramsey numbers.}
+\section{The extension problem}
+Consider a red--blue colouring of $K_{10}$ in which four edges are left free. We require every choice of their colours to avoid a monochromatic octagon. A new vertex can have degree at most four if the free edges form a matching. If they form a path, degree five is possible. Both graphs are forests of rank four. Only the path admits a bridge deletion leaving a single nontrivial component on four vertices.
+\begin{figure}[h!]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,dot/.style={circle,fill=ink,inner sep=2pt},edge/.style={draw=sea,line width=1.25pt}]
+\foreach \x in {-1.23,-.41,.41,1.23}{\draw[edge] (\x,0) node[dot]{} -- (\x,.78) node[dot]{};}
+\draw[edge] (3,0) node[dot]{} -- (3.8,.78) node[dot]{} -- (4.6,0) node[dot]{} -- (5.4,.78) node[dot]{} -- (6.2,0) node[dot]{};
+\draw[edge] (8.55,0) node[dot]{} -- (9.85,0) node[dot]{} -- (9.2,.92) node[dot]{} -- cycle;
+\foreach \x/\g/\d in {0/4K_2/4,4.6/P_5/5,9.2/K_3/6}{\node[ink] at (\x,-.5) {$\g\quad D=\d$};}
+\end{tikzpicture}
+\caption{Three prescriptions on $K_{10}$ for $(C_8,C_8)$. Isolates are suppressed.}\label{fig:three}
+\end{figure}
+
+Let $n\ge s\ge3$ and $N=R(C_n,C_s)-1$. A \emph{template} is a pair of spanning graphs $R,B$ with $R\cup B=K_N$. Their intersection $F$ consists of the \emph{wild edges}. We call the template safe if $C_n\not\subseteq R$ and $C_s\not\subseteq B$. All cycles are simple and need not be induced. A prescribed labelled graph $F$ is feasible if it is the exact intersection of a safe template. A red edge may also be blue. We say \emph{pure red} to exclude this possibility.
+
+For feasible $F$, add a vertex $v$ with disjoint red and blue neighbourhoods. Define $D(F)$ as the largest safe degree of $v$, maximising jointly over the template with intersection $F$, the neighbourhood and its colouring. Equivalently, seek two safe ordinary colourings on the same augmented host with nested red sets whose difference is exactly $E(F)$. Indeed, taking all wild edges blue or all red gives these endpoints. Conversely, each colour is bounded by its largest endpoint graph. Thus $D(F)+1$ forces a cycle and every smaller degree is attainable for some neighbourhood. We leave $D(F)$ undefined for infeasible $F$.
+
+\subsection{The degree formula}
+Throughout the main argument $s=2k\ge6$. Write $q=n-1$, $m=k-1$, $h=|\{u:d_F(u)>0\}|$ and $r=N-c(F)$, where $c(F)$ counts all components, including isolates. Thus $r$ is the number of edges in a spanning forest. By the cycle Ramsey theorem of Rosta and Faudree--Schelp \cite{ro,fs},
+\[
+ N=\begin{cases}q+m& n\equiv0\pmod2,\\
+ \max\{q+m,4k-2\}& n\equiv1\pmod2.\end{cases}
+\]
+\newpage
+At rank $k$ use the following two tests. Component orders count vertices.
+\begin{enumerate}[label=\textbf{\Alph*.}]
+\item Deleting some bridge leaves just one nontrivial component, of order $k$.
+\item Some component has order $m$ and deleting all its vertices leaves exactly two edges. Those edges may meet.
+\end{enumerate}
+\begin{thm}[Prescribed star extension]\label{main}
+If $n$ is odd and $n<3k$, feasibility is equivalent to $|E(F)|\le1$, and then $D(F)=2k$. In every other case feasibility is equivalent to
+\begin{equation}\label{rank}
+ r\le m \quad\yes\quad (r=k\text{ and }F\text{ has a bridge}).
+\end{equation}
+For feasible $F$, if $n=3k$ is odd and $|E(F)|\le1$, set $D(F)=2k$. For all remaining cases covered by \eqref{rank},
+\begin{equation}\label{tiers}
+D(F)=\begin{cases}
+m+3 & h\le m,\\
+m+2 & h>m,\ r\le m,\\
+m+2 & r=k,\ \A\lor\B,\\
+m+1 & r=k,\ \neg\A\land\neg\B.
+\end{cases}
+\end{equation}
+\end{thm}
+The distinction persists even with fixed support and matching number. For $(10,10)$ join two disjoint triangles by one edge. This gives $D=5$. Instead attach a path of two edges at a vertex of $K_4$ minus an edge, using two fresh vertices. Now $D=6$ by A. Each graph has six nonisolated vertices, seven edges, rank five and matching number three. In the first graph the unique bridge separates two triangles. Neither component test holds.
+
+\subsection{Relation to earlier results}
+Colour templates have a general formulation in \cite{template}. Lesgourgues, Liebenau and Taylor \cite[Section 7]{purple} discuss prescribed purple edges. Crawford et al.\ \cite[Section 4]{wild} consider a wild maximum matching. We distinguish that problem, including the cycle results of Gallego Chac{\'o}n \cite{gal}, from varying the new star with a fixed, possibly intersecting set of wild edges. In Figure~\ref{fig:three} even the matching is smaller than a maximum matching of the host.
+
+For $F=\varnothing$, the threshold is the star-critical Ramsey number of Hook and Isaak \cite{hook}. Our constructions extend those of Zhang, Broersma and Chen \cite[Claim 1]{zbc} and Dzido \cite[Theorem 17]{dz}. The long range $n\ge\max\{3k+1,2k+6\}$ is covered in the ordinary problem by Sun and Zhang \cite[Theorem 1]{sun}. Their successor-set and degree arguments inform our proof. Dzido \cite{dz} gives the ordinary values for $s=6$, $6\le n\le9$, and we use his diagonal upper bound. Shao and Jiang \cite[Appendix A]{sj} classify ordinary templates for $(8,6)$ and $(9,6)$. The issue here is which intersections permit a common star in both endpoint colourings.
+
+\section{Structure at the critical order}\label{structure}
+A template of type $\sT$ has two pure blue cliques of order $2k-1$. All cross edges are pure red except possibly one, which may be pure blue or wild. In type $\sS$ there is a partition $U\sqcup X$ of sizes $q,m$ such that each $x\in X$ has at most one red neighbour in $U$. Call $u\in U$ accessible if it has a blue neighbour in $X$. In addition at least one of the following holds.
+\begin{enumerate}[label=\textbf{\Roman*.},leftmargin=2.5em]
+\item $B[U]$ has at most one edge. Each component of $R[X]$ has at most one red neighbour in $U$ in total.
+\item Some $z\in U$ is inaccessible. There is at most one blue edge of $U$ incident with $z$ and at most one avoiding $z$.
+\item $(n,s)=(6,6)$ and $X=\{x,y\}$. The only missing blue cross edges are $xd,ye$ with $d\ne e$. All blue edges of $U$, at least two, lie in $W=U\bs\{d,e\}$. If $xy$ is red, $R[W]$ has no edges.
+\end{enumerate}
+\newpage
+\begin{thm}[Structure]\label{str}
+The safe templates are precisely the following, allowing a global colour exchange when $n=2k$.
+\[
+\begin{array}{c|c}
+ n\equiv1\pmod2,\ n<3k &\sT\\
+ n\equiv1\pmod2,\ n=3k &\sT\ \yes\ \sS\\
+ n\equiv0\pmod2\ \yes\ n>3k &\sS
+\end{array}
+\]
+\end{thm}
+We separate the long part of the proof from its applications. Appendix~\ref{app} proves the partition assertion, namely that outside $\sT$ there is a partition with the stated cross-degree bound in precisely the permitted range. We now deduce I--III from that bound.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{str}]
+Any two distinct vertices of $U$ have blue neighbourhoods in $X$ whose union is $X$. Hence at most one vertex is inaccessible. Arrange $X$ cyclically, treating the two gaps for $m=2$ as distinct. Filling a gap with a common blue neighbour in $U$ costs at most two exclusions besides previously reserved vertices. A blue cycle of order $2m+2$ results if we use two extra vertices in the gaps.
+
+\step{Two disjoint blue edges.} If all four ends are accessible, place the two edges in two gaps. For $m\ge4$, Hall's theorem assigns distinct outside neighbours to the ends, since any two lists cover $X$. Arrange the assigned pairs consecutively. For $m=2$, orient each edge between the two outside vertices by the same list property. For $m=3$ seek a segment $x_1abx_2cdx_3$. If an end $a$ has a single choice $x_1$, the other two outside vertices see all three remaining ends in blue. Otherwise choose $x_2$ first and orient both edges to meet it. The remaining ends have nonempty lists on $\{x_1,x_3\}$ whose union is that pair. The remaining $m-2$ gaps, when present, have at least $q-6\ge2m-5\ge m-2$ choices each. Greedy filling gives the forbidden cycle.
+
+\step{A blue three-vertex path.} Accessible ends admit distinct outside neighbours. For $m\ge3$ each of the other $m-1$ gaps has at least $q-5\ge2m-4\ge m-1$ choices. This also suffices for $m=2,q\ge7$. If $z$ is inaccessible, the cross edges at $z$ are pure red and all others pure blue. Even for $q=5$ a spare common neighbour different from $z$ remains. Thus neither two edges avoiding $z$ nor two through $z$ can occur, giving II.
+
+If all vertices are accessible and $B[U]$ has at least two edges, only $m=2,q=5$ remains. A three-vertex path fails to close only if the remaining two vertices $d,e$ are missed by different outside vertices. Thus every such path occupies the same triple $W$. Any further blue edge outside that triple gives a disjoint pair or another triple. If $xy$ and some edge $ab$ of $W$ are both red, then $xdabeyx$ is a red hexagon. This proves III.
+
+Finally, if $B[U]$ has at most one edge, a red component attached at two distinct vertices gives a path between them with $2\le t\le m$ internal vertices in $X$. Close it in $U$ by a red path on $n-t$ vertices. This is possible since $4\le n-t\le q-1$ and at most one edge is missing. Omit a nonprescribed endpoint of the missing edge if possible. A missing edge between the two prescribed ends does not affect the path. This proves I.
+
+Conversely, $\sT$ is safe by bipartiteness and the single possible blue crossing. In I and II a red cycle meeting $X$ uses at most one vertex of $U$. In II the blue degree of $z$ is at most one. Hence a blue cycle using $j$ outside vertices uses at most $j+1$ in $U$, and no cycle lies in $B[U]$. In III a blue hexagon would require a path on at least four vertices in $B[U]$, two disjoint edges there, or a three-vertex path and a spare common neighbour. All fail since the path consumes $W$. A red hexagon would need the segment $dxye$ and a red edge inside $W$, again impossible.
+\end{proof}
+
+\section{Feasibility and sharp extensions}\label{extensions}
+\subsection{The rank bound and its converse}
+In I remove the possible wild edge inside $U$. Each remaining component of $F$ contains at most one vertex of $U$, so its rank is at most its number of vertices in $X$. In II no cross edge is wild. Removing at most one wild edge in $U$ leaves rank at most $(m-1)+1$. In III the cross edges are again single-coloured, and removing the possible wild edge $xy$ leaves support on three vertices. In each case deleting at most one edge reduces the rank to at most $m$. A deletion lowers rank precisely when the deleted edge is a bridge. This gives \eqref{rank}.
+
+Conversely, for $r=k$ delete a bridge $e$ and otherwise delete nothing. Root each nontrivial remaining component, using the endpoints of $e$ in their respective components when present. Put the nonroots into $X$ and keep both bridge ends in $U$, even if isolated. When a bridge was deleted all $m$ places are filled. Otherwise the nontrivial components use at most $2r$ vertices, leaving enough isolates to complete $X$. Give ordinary edges red inside $U$ and blue elsewhere, restoring all of $F$ as wild. This realises I. In $\sT$ the only possibilities are the empty graph and one edge, and either can be realised by placing the possible edge across the partition. At odd equality $n=3k$ both already satisfy \eqref{rank}.
+
+\subsection{The balanced case}
+In $\sT$, $v$ has at most one blue neighbour per clique. If it has red neighbours $a,d$ in opposite cliques, form a red path between them alternating through $(n-1)/2\le2k-2$ vertices of each clique. We can avoid a nonprescribed endpoint of the only possible missing red crossing. If the missing edge is $ad$, the path does not use it. Closing through $v$ is forbidden. Thus all red neighbours lie on one side and $d(v)\le2k$. Equality follows by making all crossings red, allowing the prescribed edge also in blue, and joining $v$ in red to the entire first clique and in blue to one vertex of the second \cite[Theorem 17]{dz}. The red graph remains bipartite.
+
+\subsection{When can the degree reach \texorpdfstring{$m+3$}{m+3}?}
+We use the following elementary criterion. A graph of order $t$ is Hamilton-connected if each nonadjacent pair has degree sum at least $t+1$. Add a vertex adjacent only to the prescribed ends and complete the original graph. Reverse the additions. If a removed edge breaks a Hamilton cycle into $p_1\ldots p_{t+1}$, the degree sum gives an index $i$ with $p_1p_{i+1}$ and $p_ip_{t+1}$ present, restoring a cycle. Finally delete the added vertex.
+
+In $\sS$ with $q\ge7$, the graph $R[U]$ misses at most two edges, so the degree sum at a nonedge is at least $2(q-1)-3\ge q+1$. For $q=5$ we have $(6,6)$. If $|E(F)|\le1$, resolving the wild edge arbitrarily gives $d(v)\le5$ by \cite[Corollary 16]{dz}. The construction below attains five, settling these cases separately. If $|E(F)|\ge2$, at most one red edge is missing in I. In II at least one blue edge of $U$ is wild if two are present. In III, $xy$ cannot be red, since otherwise only $xy$ could be wild. Hence at least two edges of the triple are wild. In all three cases $R[U]$ misses at most one edge and is Hamilton-connected.
+
+In the cases with Hamilton connectivity, $v$ has at most one red neighbour in $U$. Two accessible blue neighbours $a,b$ of $v$ in $U$ admit distinct blue neighbours $x_1,x_2$ in $X$. Place $x_1avbx_2$ into a cyclic order of $X$. Each remaining gap has at least $q-4\ge m-1$ choices after excluding $a,b$, so we obtain a blue $C_{2k}$. Thus $v$ has at most two blue neighbours in $U$, one necessarily inaccessible if there are two. This proves $d(v)\le m+3$. Compare the degree arguments in \cite[Claims 11, 12, 17]{sun}.
+
+Equality forces $v$ to meet all of $X$, to see the inaccessible $z$ and another $a$ in blue, and a third vertex $b$ in red. If $vx$ is red for any $x\in X$, close $bvxz$ by a red $z$--$b$ path on $q-1$ vertices of $U$. For $q\ge7$ the criterion still applies after deleting a nonterminal. For $q=5$ omit a nonterminal of the missing edge if possible, as before. Hence $vX$ is blue. Any blue edge in $U$ now gives a blue cycle. According to whether it meets $z$, meets $a$ only among $\{z,a\}$, or avoids both, begin with
+\[
+ vzp x_1,\qquad vap x_1,\qquad va x_1cd x_2 .
+\]
+Continue through the remaining vertices of $X$ and return directly from $x_m$ to $v$, inserting distinct unused vertices of $U\bs\{z\}$ between successive outside vertices as needed. This uses $m+1$ vertices of $U$ and $q-1\ge m+1$ suffices. Therefore $B[U]$ is empty and all wild edges lie in $X$.
+
+Conversely, if $h\le m$, put the support inside $X$. Take a pure red $U$, all edges of $X$ blue with $F$ also red, and only the crossings to $z$ red, the others pure blue. Join $v$ in blue to $X,z,a$ and in red to $b$, with $z,a,b$ distinct \cite[Claim 1]{zbc}. Its red degree is one. The blue degree of $z$ is one and $U$ is blue-independent. A blue $C_{2k}$ would have to alternate strictly between $U$ and $X\cup\{v\}$, impossible at $v$.
+
+\subsection{The two lower values and the role of the bridge}
+For $r\le m$, use the rooted construction above. Join $v$ in blue to $X$ and to one vertex of $U$, and in red to a different vertex of $U$. Strict alternation again fails, giving $m+2$. For $r=k$ use the bridge construction, join $v$ in blue to $X$ and in red to just one vertex of $U$. A blue cycle through $v$ uses at least two internal edges of $X\cup\{v\}$ and at most one internal edge of $U$. On a cycle the difference of the two vertex counts equals the difference of the internal edge counts, by summing degrees on each side. Hence its order is at most $2m+1$. This gives $m+1$.
+
+Under A, use its witnessing bridge. After deletion the unique nontrivial component has root $b$. Join $v$ in red to $X$ and $b$, in blue to one other vertex of $U$. Under B, use the specified component as $X$. Of the two wild edges left in $U$, choose an endpoint $z$ of the first that does not belong to the second. Make all ordinary edges of $U$ red, those of $X$ blue and the crossings pure red at $z$ and pure blue elsewhere. This gives II. Use the same star with $z$ in place of $b$. In both cases $v$ has blue degree one and any red cycle through it has order at most $m+2$. Thus either test suffices for $m+2$.
+
+\step{Necessity at rank $k$.} Suppose $d(v)\ge m+2$. For $k=3$, the nontrivial component orders are $4$, $3+2$ or $2+2+2$. In the first case a connected graph on four vertices with a bridge has a leaf. The first two cases give A and the last gives B. We may thus assume $q\ge7$. If some $z$ is inaccessible, all crossings are single-coloured. Equality in $r\le(m-1)+2$ requires $F[X]$ connected and two wild edges in $U$, giving B.
+
+With all vertices accessible only I remains. There must be a wild edge $e=cd$ in $U$ and $F-e$ has rank $m$, so $e$ is a bridge. Each component of $F-e$ contains at most one vertex of $U$. Since the rank equals $|X|$, none can lie wholly in $X$, even as an isolate. Each outside vertex thus has a unique root in $U$. One root supporting all outside vertices gives A.
+
+Suppose two or more roots support outside vertices. As no vertex of $U$ is inaccessible, the two neighbour bounds force $v$ to meet all $X$ and exactly two vertices in $U$, say $b$ in red and $a$ in blue. Choose distinct active roots $u,t$ with $u\ne b$ and wild crossings $ux,ty$ in $F-e$. Then $x\ne y$ and both see all of $U$ in blue, since their only possible red crossings are wild. If $vx$ is red, close $bvxu$ by a red path on $q-1$ vertices in the red clique $U$. Thus $vx$ is blue.
+
+Order $X$ from $y$ to $x$. If $a$ is an endpoint of $e$, start at $v$, go to $a$, traverse $e$ and then reach $y$. Otherwise begin $vay$ and insert $cd$ between $y$ and the next outside vertex. That vertex sees at least one of $c,d$ in blue and $y$ sees both. The two cases leave $m-1$ or $m-2$ gaps with at least $q-4$ or $q-5$ choices each. Fill greedily and close by $xv$. This blue $C_{2k}$ rules out multiple roots. Together with $2k>m+3$ at the odd boundary, this proves Theorem~\ref{main}. \hfill$\square$
+
+\begin{cor}\label{ordinary}
+For $n\ge2k\ge6$, the ordinary star-critical number is
+\[
+r_*(C_n,C_{2k})=D(\varnothing)+1
+=\begin{cases}2k+1&n\equiv1\pmod2,\ n\le3k,\\
+k+3&\text{otherwise}.\end{cases}
+\]
+\end{cor}
+For example $r_*(C_{11},C_6)=6$ while $r_*(C_9,C_6)=7$. For $(8,8)$ the only prescription with $D=4$ up to isomorphism is $4K_2$. Indeed the rank partitions $4$ and $3+1$ give A. A bridge in a connected graph on five vertices cuts off a singleton or a pair, either of which yields a leaf. In $2+2$ at least one component is a three-vertex path, and in $2+1+1$ the two isolated edges are available. Both give B. Only $1+1+1+1$ remains. Moreover a triangle attains degree six only if all its vertices meet the star, by the equality proof.
+
+\section{Consequences for the prescribed graph}
+Assume the feasibility test is \eqref{rank}, including odd equality. Call an infeasible prescription minimal if every single-edge deletion makes it feasible.
+\begin{prop}
+The minimal prescriptions forcing a target cycle are the forests with $k+1$ edges and the bridgeless graphs of rank $k$ in which every edge belongs to a two-edge cut.
+\end{prop}
+\begin{proof}
+Above rank $k$, deleting a nonbridge preserves infeasibility, so minimality requires a forest of rank exactly $k+1$, which clearly works. At rank $k$, infeasibility means absence of bridges. Deleting $e$ preserves rank and must create a bridge $f$, precisely the condition that $\{e,f\}$ is a two-edge cut.
+\end{proof}
+\begin{prop}
+For $1\le p\le k$, put $j=\max\{1,2p-2-m\}$. Among feasible $F$ with matching number at least $p$,
+\[
+ \max |E(F)|=\cb{m-j+2}{2}+j .
+\]
+\end{prop}
+\begin{proof}
+Delete at most one edge to reach rank $r'\le m$. The remaining matching number is at least $p-1$. If edges remain and the positive component ranks are $r_i$, $1\le i\le t$, then $r'+t\ge2p-2$ and $t\ge j$. Completing components and concentrating rank in the largest one gives
+\[
+ |E(F)|\le1+\sum_i\cb{r_i+1}{2}\le\cb{m-t+2}{2}+t\le\cb{m-j+2}{2}+j.
+\]
+The empty remainder is immediate. The disjoint union $K_{m-j+2}\sqcup jK_2$ fits since $m+j+2\le3m+1\le N$. Its matching number is $\lfloor(m+j+2)/2\rfloor\ge p$, and deleting an isolated edge leaves rank $m$.
+\end{proof}
+
+\step{Equality for the matching number.} Since any matching is a forest, a feasible matching has size at most $k$. If $F$ contains a matching of size $k$, any further edge joins two components of that matching and increases its rank, so $F=kK_2$ up to isolates. In I exactly one of these edges lies in $U$ and the rest join all $m$ outside vertices to distinct roots. Indeed without an edge in $U$ the matching has size at most $m$, and an edge internal to $X$ would use two outside vertices. No red edge can join two outside vertices with distinct roots. This fixes the template. In II there are at most $\lfloor m/2\rfloor+2$ disjoint wild edges, with equality at size $k$ possible only for $m=2$. Then one edge lies in $X$ and two lie in $U$, exactly one meeting $z$. III cannot realise three disjoint wild edges. Thus up to relabelling and allowed colour exchange there is one template for $k\ge4$ and two for $k=3$. In I exactly two vertices have red degree one when $k=3$. In II none does and exactly one has blue degree one, so the two templates remain distinct under exchange.
+
+\section{Two labelled enumerations}
+\subsection{Counting prescriptions once each}
+Let $c_j,b_j,Q_j$ count connected graphs, connected bridgeless graphs and graphs without isolates on $j$ labels. Set $c_1=b_1=Q_0=1$. We record the standard component recurrences for reproducibility \cite{hr,oeis}. With $f_j=2^{\binom j2}$, splitting at the first label or selecting the support gives
+\[
+c_j=f_j-\sum_{i=1}^{j-1}\cb{j-1}{i-1}c_i f_{j-i},\qquad
+Q_j=f_j-\sum_{i=0}^{j-1}\cb ji Q_i.
+\]
+After all bridges are removed let the block of the first vertex have order $a$. A branch of size $i$ attaches in $ai$ ways. Counting the branch containing the first remaining label gives $P_a(0)=1$ and
+\[
+ P_a(t)=\sum_{i=1}^t\cb{t-1}{i-1}ai\,c_iP_a(t-i),\qquad
+ b_j=c_j-\sum_{a=1}^{j-1}\cb{j-1}{a-1}b_aP_a(j-a).
+\]
+For component counts $w_j$, put $G(0,0;w)=1$ with invalid and other zero-order entries zero. The rank-$r$ count on $t>0$ labels is
+\[
+ G(t,r;w)=\sum_{i=1}^{\min(t,r+1)}\cb{t-1}{i-1}w_i G(t-i,r-i+1;w).
+\]
+Thus the low-rank, bridged rank-$k$ and small-support counts are respectively
+\[
+ L=\sum_{r<k,\ r\ge0}G(N,r;c),\quad J=G(N,k;c)-G(N,k;b),\quad H=\sum_{i=0}^m\cb Ni Q_i.
+\]
+At rank $k$, A means a connected graph on $k+1$ vertices with a leaf, or a connected $k$-vertex graph and a separate edge, ignoring isolates. For $j\ge3$ prescribed leaves are mutually nonadjacent and their deletion preserves connectivity. Inclusion--exclusion gives the leaf count and then the count for A,
+\[
+ \ell_j=\sum_{i=1}^{j-1}(-1)^{i+1}\cb ji(j-i)^i c_{j-i},\qquad
+ A_N=\cb N{k+1}\ell_{k+1}+\cb N{k+2}\cb{k+2}2 c_k.
+\]
+For B outside A, the remaining two edges form a path or a matching. On fixed supports of sizes $m+3$ and $m+4$, respectively, their contributions are
+\[
+ p_m=\begin{cases}0&m=2,\\3\cb63 c_3-90&m=3,\\3\cb{m+3}3 c_m&m\ge4,\end{cases}
+\qquad d_m=\begin{cases}15&m=2,\\3\cb{m+4}4 c_m&m\ge3.\end{cases}
+\]
+For $m=2$, a path plus an edge satisfies A and there are 15 perfect matchings on six labels. For $m=3$ two paths are counted twice in $\cb63\,3c_3$, requiring subtraction of $\cb63\,3^2/2=90$. Otherwise the distinguished component is identified by its order. Put $S_0=A_N+\cb N{m+3}p_m+\cb N{m+4}d_m$. By Theorem~\ref{main} the counts in increasing order of the three degrees in \eqref{tiers} are
+\[
+ \boxed{\quad J-S_0,\qquad L-H+S_0,\qquad H.\quad}
+\]
+At odd equality move $1+\cb N2$ prescriptions from $H$ to degree $2k$. Below equality with odd $n$ keep only these prescriptions at $2k$.
+
+For fixed $k$ and $n\to\infty$, the maximum support $2k$ occurs only for $kK_2$. Its count is $(N)_{2k}/(2^k k!)$, where $(N)_j=N!/(N-j)!$. All other shapes together contribute $O(N^{2k-1})$. A uniformly sampled feasible labelled $F$ therefore has $D=k$ with probability tending to one for $k\ge4$, and $D=4$ for $k=3$ with the same limiting probability, since $3K_2$ satisfies B.
+
+\subsection{Counting all completions}
+Now count safe labelled templates with ordered colours, weighting each by $w^{|E(F)|}$. Write $Z(w)$ for the sum, $a=1+w$, $b=2+w$. Except at $(6,6)$ the $\sS$ partition and orientation are unique. Indeed two large parts intersect in at least $q-m\ge4$ vertices. With the same orientation, a vertex in just one large part has at least two red neighbours in the intersection, impossible in the other partition. With opposite orientations each colour would cover at most two edges there. The bipartite red graph of $\sT$ is connected and fixes its unordered partition, while $R[U]$ in $\sS$ at odd equality contains a triangle.
+
+Put $M_j=b^{\binom j2}$ and $T_0=1$. Let $C_j'$ count templates on $j$ vertices with connected red graph, and $T_j$ the weight on $j$ outside vertices including their crossings in I. Splitting at the first red component yields
+\[
+ C'_j=M_j-\sum_{i=1}^{j-1}\cb{j-1}{i-1}C'_i M_{j-i},\quad
+ T_j=\sum_{i=1}^j\cb{j-1}{i-1}C'_i[1+q(b^i-1)]T_{j-i}.
+\]
+A component may have no red crossing or choose a root with at least one red crossing. Type II adds only the cases of two blue edges in $U$, exactly one incident to $z$. With $\epsilon=2$ on the diagonal and $1$ otherwise, sum the applicable terms from Theorem~\ref{str},
+\begin{align*}
+ Z_{\sS}&=\epsilon\cb Nm\left[\left(1+a\cb q2\right)T_m+
+ qM_m a^2(q-1)\cb{q-1}2\right],\\
+ Z_{\sT}&=\tfrac12\cb{4k-2}{2k-1}\left[1+a(2k-1)^2\right].
+\end{align*}
+The exceptional diagonal admits III and repeated partitions. Direct enumeration, described below, gives instead
+\[
+ Z_{6,6}(w)=34104+93912w+86100w^2+28770w^3+2100w^4.
+\]
+
+\subsection{Finite checks}
+\begin{table}[ht]\centering\small
+\caption{Labelled feasible graphs $F$ by $D(F)$. A dash means zero.}\label{tab}
+\begin{tabular}{@{}crrrrrr@{}}\toprule
+$(n,s)$&$N$&$D=4$&$D=5$&$D=6$&$D=7$&$D=8$\\\midrule
+$(6,6)$&7&2,170&22&--&--&--\\
+$(7,6)$&10&--&--&46&--&--\\
+$(8,6)$&9&10,542&37&--&--&--\\
+$(9,6)$&10&20,220&--&46&--&--\\
+$(10,6)$&11&36,300&56&--&--&--\\
+$(11,6)$&12&61,765&67&--&--&--\\
+$(8,8)$&10&4,725&343,140&526&--&--\\
+$(10,8)$&12&51,975&1,439,955&947&--&--\\\midrule
+$(9,8)$&14&--&--&--&--&92\\
+$(11,8)$&14&--&--&--&--&92\\
+$(12,8)$&14&315,315&4,720,716&1,548&--&--\\
+$(10,10)$&13&--&11,475,750&71,606,535&30,538&--\\\bottomrule
+\end{tabular}
+\end{table}
+The script \texttt{anc/check.py} evaluates the recurrences of Section~5.1 for Table~\ref{tab}. For the first eight rows a separate enumeration program generates ordinary safe colourings up to isomorphism, adding a vertex of minimum final red degree at each step. Deleting such a vertex proves completeness by induction. Candidate bijections are checked on every pair. Starting from each red graph, add blue permissions to red edges in increasing edge order, rejecting a new blue cycle. Each template has a unique all-red resolution of its wild edges, so weighting each completion by the orbit size of that red graph counts labelled templates exactly.
+
+For each colour forbid a pair of neighbours of $v$ if a simple path joining them has one fewer vertex than the target cycle. Enumerate disjoint neighbourhoods avoiding these pairs and maximise over templates for each isomorphism class of $F$. Weight the latter by $N!/|\operatorname{Aut}(F)|$. The enumeration log is included as \texttt{anc/audit.log}. The first eight rows give 127 classes counted separately by parameter pair and $1{,}972{,}539$ labelled prescriptions, with no discrepancy. With colour roles fixed, the ordinary counts 24 and 26 up to vertex relabelling for $(8,6)$ and $(9,6)$ agree with \cite{dz,sj}. Among the formulas for $Z$, only the exceptional polynomial uses direct enumeration. Theorem~\ref{main} is independent of these searches.
+
+
+\appendix
+\section{Proof of the partition assertion}\label{app}
+\subsection{Cycle switches}
+Let $C$ be an oriented red cycle of length $L$ with no red cycle of length $L+1$ or $L+2$ anywhere. Write $Y=V\bs V(C)$, $S_x=N_R(x)\cap V(C)$ for $x\in Y$, and $Q_{xy}=S_x\cup S_y$. Identify $C$ with its vertex set when convenient. Superscripts $+$ and $-$ denote successor and predecessor, also on sets. The switches below are related to \cite[Lemma 9]{sun}.
+\begin{lem}\label{switch}
+Every $S_x$ is independent along $C$, both $S_x^+$ and $S_x^-$ are blue cliques, and for distinct $x,y\in Y$,
+\[
+ |S_x^+\cap S_y|,\ |S_x^-\cap S_y|\le1,\qquad |Q_{xy}|\le\lfloor L/2\rfloor+1.
+\]
+If a point of $S_x$ has cyclic distance one or two from a point of $S_y$, then $xy$ is pure blue.
+\end{lem}
+\begin{proof}
+Insertion proves independence. If $xy$ is red, inserting $xy$ at a gap or replacing one vertex by $xy$ proves the last assertion by contradiction. For $a,b\in S_x$ distinct, cut $aa^+,bb^+$ and insert $axb$. Rejoining by $a^+b^+$ or $a^+yb^+$ in red gives a forbidden longer cycle, traversing one old arc backwards. Reverse orientation for predecessors. Thus $Q_{xy}$ spans at most two cycle edges, and at least $2|Q_{xy}|-L$ by counting incidences.
+\end{proof}
+\begin{lem}\label{alt}
+If $k\ge3$, $L\ge2k$ and $|Y|\ge k$, then $B$ contains $C_{2k}$.
+\end{lem}
+\begin{proof}
+Arrange $k$ outside vertices cyclically. Fill each gap $ij$ with a distinct vertex of $C\bs Q_{ij}$, a list of size at least $\lceil L/2\rceil-1\ge k-1$. If no blue cycle exists, Hall's theorem forces all lists to coincide with size $k-1$ and $L=2k$. For consecutive $i,j,h$ interchange $i,j$. The gap $ij$ survives, so $Q_{ij}=Q_{jh}=Q_{ih}$ has size $k+1$. It contains adjacent points. Each belongs to at least two of the three sets $S_i,S_j,S_h$, contradicting independence.
+\end{proof}
+
+\subsection{Finding a cycle one vertex short}
+We use three classical facts, also collected in \cite[Lemmas 2, 4, 5]{zbc}. On $t\ge6$ vertices a nonbipartite graph with more than $(t-1)^2/4+1$ edges has cycles of every length from three to its circumference \cite{br}. This threshold is strictly below $\tfrac12\binom t2$. More than $(t-1)(a-1)/2$ edges guarantee circumference at least $a$ by Erd{\H{o}}s--Gallai \cite{eg}. For $t\ge6$ a graph or its complement has circumference at least $\lceil2t/3\rceil$ \cite{fls}. Here $\overline R\subseteq B$ and $e(R)+e(B)\ge\binom t2$. For ordinary Ramsey bounds one may select either colour on each wild edge.
+
+\step{Even $n>2k$.} There is no red $C_{n+1}$. Its distance-two chords would all be blue, forming a blue cycle of the same odd order. Both graphs on these vertices would be Hamiltonian and nonbipartite, so the one with at least half the edges would contain its target. Since $R(C_{n-2},C_{2k})=n+k-3$, there is a red $C_{n-2}$. If no red $C_{n-1}$ exists, Lemma~\ref{alt} applies with $k$ outside vertices. Thus we have a red $C_{n-1}$ subject to Lemma~\ref{switch}.
+
+\step{Odd $n>2k$.} If $R$ is bipartite, the two blue cliques have order at most $2k-1$, forcing equality and $n\le3k$. Two blue crossings sharing an endpoint close a spanning path in the opposite clique. Two disjoint crossings close paths on $2$ and $2k-2$ vertices in the two cliques. Both give blue $C_{2k}$, so this is $\sT$.
+
+If $B$ is bipartite, let its sides be red cliques $A,D$ with $|A|\ge|D|$. Then $2k-1\le|A|\le n-1$ and $|D|\ge k-1$. If $|A|=n-1$, each vertex of $D$ has at most one red neighbour in $A$. Having $k$ such vertices gives an alternating blue cycle since each gap has $n-3\ge k$ choices. Thus $|D|=m$, yielding the partition. If $|A|\le n-2$, then $|D|\ge k$ and $2\le n-|A|\le |D|$. Two disjoint red crossings close a spanning path in $A$ and a path on $n-|A|$ vertices in $D$. Hence red crossings form a star, and avoiding blue $K_{k,k}$ requires $|D|=k$ and centre $z\in D$. Now $|A|=n-2$ since $N\ge n+k-2$. Take $U=A\cup\{z\}$ and $X=D\bs\{z\}$. Both partitions require $N=q+m$.
+
+If neither graph is bipartite, more than half the edges blue would give a blue $C_{2k}$ by $N\ge4k-2$ and the density results. Thus at least half are red, so $R$ has circumference less than $n$. The identity $R(C_{n-1},C_{2k})=n+k-2$ gives a red $C_{n-1}$. For $n<3k$ there are at least $k$ outside vertices, impossible by Lemma~\ref{alt}. Otherwise exactly $m$ remain.
+
+\step{The diagonal $n=2k$.} Here $N=3m+1$ and $\lceil2N/3\rceil=2m+1$. If a monochromatic cycle longer than $2m+2$ exists, take a shortest such cycle. Odd length is impossible by the distance-two chord argument above, using minimality. At even length $2l$ all distance-two and distance-three chords have the opposite colour. In that colour the cycle
+\[
+ 0,\,2l-2,\,2l-4,\,\ldots,\,2,\,2l-1,\,2l-3,\,\ldots,\,3,\,0
+\]
+omits only vertex $1$, contradicting minimality. Thus a longest monochromatic cycle has length $2m+1$. Call its colour red. For the diagonal, a blue Hamilton-connected set of size $2m+1$ also suffices, since each outside vertex then has at most one blue neighbour there and the colours may be exchanged.
+
+\subsection{Unequal targets}
+It remains to partition around a red cycle of length $L=n-1\ge2m+3$ with $|Y|=m$. We show that $U=C$, $X=Y$ works. Suppose $|S_x|\ge3$. Choose a blue triangle $D$ in $S_x^+$ or $S_x^-$. Each outside vertex sees at least two of $D$ in blue by Lemma~\ref{switch}. Linearly order $Y$ and fill the $m-1$ gaps $ij$ from $C\bs(D\cup Q_{ij})$. Each list has at least $\lceil L/2\rceil-4\ge m-2$ members. Place $x$ first and $y$ second. For this gap we can ensure one more. If $Q_{xy}$ is independent on $C$, its size is at most $\lfloor L/2\rfloor$. Otherwise choose the direction and triangle to include a point of $S_y$ next to $S_x$. Either way $|Q_{xy}\bs D|\le\lfloor L/2\rfloor$. Fill this gap last. Join the two ends to different vertices of $D$ and close via the third, giving a blue $C_{2k}$.
+
+Now all $|S_i|\le2$. Suppose $S_x=\{a,b\}$. At distance at least three the two shifted pairs give disjoint blue edges. Vertex $x$ sees all four ends in blue and each other outside vertex sees at least one end of each edge. Place the edges on either side of $x$ between its cyclic neighbours in $Y$, which coincide for $m=2$. For $m\ge3$ each remaining gap has $L-8\ge m-2$ choices at least. At distance two let $a^+=u=b^-$. The blue path $a^-ub^+$ can bridge $x$ and another outside vertex if the latter sees an end. Each remaining gap has at least $L-7\ge m-1$ choices for $m\ge3$ or $L\ge8$ when $m=2$. For $m=2,L=7$ number $a=0,b=2$. Of the unused consecutive vertices $4,5$ at least one works. If no other outside vertex sees an end, its red set is exactly $\{a^-,b^+\}$, a pair at distance at least three. All alternatives yield the forbidden blue cycle.
+
+\subsection{Equal targets with a large outside neighbourhood}
+Take $L=2m+1$ and $|S_x|\ge3$, so $m\ge3$. Use the triangle $D$ and linear ordering above. Each list now has at least $m-3$ elements. If two different gaps have unions $Q,Q'$ satisfying $|Q\bs D|,|Q'\bs D|\le m$, they have at least $m-2$ choices each. Every subfamily of $m-2$ lists contains one of these two. All smaller subfamilies satisfy Hall's condition as well. Since a full choice gives a blue cycle, the union of all lists has size at most $m-2$. Therefore
+\begin{equation}\label{hall}
+ Q\bs D=Q'\bs D,\qquad |Q\bs D|=m .
+\end{equation}
+
+Suppose $a\in S_x$ and $b=a^+\in S_y$ after orienting $C$. Choose $D\subseteq S_x^+$ containing $b$. For each $z\notin\{x,y\}$ in $Y$, order $x,y,z$ consecutively. Both unions contain $b$, so \eqref{hall} forces $Q_{xy}=Q_{yz}=Q$ of size $m+1$, each meeting $D$ only at $b$. All sets lie in $Q$, and all except $S_y$ contain $a$ and omit $b$. If $|S_y|\ge3$, repeating in reverse with $y,x$ forces $b\in S_z$, impossible.
+
+If $S_y=\{b\}$, all other sets equal $T=Q\bs\{b\}$. This maximum independent set on the odd cycle has all successive distances two except one of three. Consequently $T^+$ and $T^-$ are blue cliques of size $m$ covering $W=C\bs T$ and missing at most one edge of $W$ between them. Also $Y$ is a blue clique by the distance-one and distance-two rules. Only $yb$ can be missing between $Y,W$. Thus $Y\cup W$ misses at most two blue edges and is Hamilton-connected by the degree-sum criterion.
+
+If $S_y=\{b,c\}$, then $c^-\notin Q$, since otherwise $a,c^-\in S_x$ contradict Lemma~\ref{switch}. Choose $p\in S_x^+\bs\{b,c^-\}$, hence $p\notin Q$. For distinct $z,w\in Y\bs\{y\}$ the segment $z,c^-,a,y,p,b,w$ is blue, using $ac^-$ in $S_y^-$ and $pb$ in $S_x^+$. With $z,y,w$ consecutive in a cyclic order, fill the remaining gaps by the $m-2$ vertices of $(C\bs Q)\bs\{c^-,p\}$. This is a contradiction.
+
+Finally suppose no $S_y$ has a point adjacent to $S_x$. Then every $Q_{xy}$ is independent and disjoint from $D$. Ordering $y,x,z$ and using \eqref{hall} makes all $Q_{xy}$ equal to one independent $m$-set $T$. Every union is now contained in $T$. Applying \eqref{hall} to any desired gap and a second gap gives $Q_{ij}=T$ for all pairs. Each point is omitted by at most one outside set, so each pair of points in $T$ belongs together to some $S_i$ since $m\ge3$. Again $T^\pm$ give two blue cliques covering $W=C\bs T$ with at most one missing edge. All $Y,W$ crossings are blue. Nonadjacent pairs in $Y$ have degree sum at least $2(m+1)$ in $Y\cup W$, and those in $W$ at least $2(2m-1)$. The criterion again permits a colour exchange.
+
+\subsection{Equal targets with small outside neighbourhoods}
+We may now assume that for \emph{every} longest monochromatic cycle all outside sets in its colour have size at most two. If no pair occurs the partition follows. Suppose $S_x=\{a,b\}$. First take $m\ge3$.
+
+\step{Distance two.} Write $a^+=u=b^-$, $l=a^-$ and $t=b^+$. For $m\ge4$ use the blue path $lut$ to link $x$ to another outside vertex $y$ seeing an end. If none exists the other sets all equal $\{l,t\}$ at distance at least three, treated below. Otherwise fill the $m-1$ gaps on the way from $y$ back to $x$. Each has at least $2m-6$ choices, enough for $m\ge5$. For $m=4$ failure forces all three lists to be the same pair. Thus from the six unreserved cycle vertices each consecutive union removes exactly the same four. The outside sets along the return order alternate $A,B,A,B$ for disjoint pairs $A,B$. Swap the middle vertices. In $A,A,B,B$ the first gap has at least four choices, the others at least two, so Hall's condition holds.
+
+For $m=3$ replace $u$ by $x$ on the red cycle. The new outside vertex $u$ already sees $a,b$ in red and hence sees all of $P=C\bs\{a,b,u\}$ in blue by the universal assumption. Name the other outside vertices $y,z$, choosing $|S_y\cap P|\le1$ if possible. Choose $i\in P\bs S_z$ and $j\in C\bs(\{i,u\}\cup S_y\cup S_z)$, which is nonempty. If both sets contain two points of $P$, take $j=a$. In the first case at least two points remain in $P\bs\{i,j\}$ and $y$ misses at most one. In the second at least three remain and $y$ misses at most two. Choose distinct $p,q'$ there with $yp$ blue. Then $xizjypuq'x$ is a blue octagon.
+
+\step{Distance at least three.} Orient the two disjoint shifted blue edges to give a segment $ypq'xrtz$ for distinct $y,z\in Y\bs\{x\}$. There are $m-2$ remaining gaps with at least $2m-7$ choices each, enough for $m\ge5$. For $m=4$ put the fourth outside vertex $w$ between $z$ and $y$. With $P$ the five unreserved vertices the lists $P\bs(S_i\cup S_w)$, $i=y,z$, are nonempty. If their union is a singleton, both remove the same four points, so $S_y=S_z$ is a pair disjoint from $S_w$. Swap $w,y$ and reorient. The gap $zy$ now has at least three choices and the other at least one.
+
+For $m=3$ every pair may be assumed at distance three by the preceding case. Number the seven-cycle with $S_x=\{0,3\}$. The spare vertices are $0,3,5$. Unless covered by $S_y\cup S_z$, one closes the cycle. If $5\in S_z$ after relabelling, then $0,3\notin S_z$, whence $S_y=S_x$. Place $z$ between the two shifted edges instead, orienting each toward a blue neighbour of $z$. Both $x,y$ see all four ends and can be joined via $5$.
+
+\step{The five-cycle, $m=2$.} Number $S_x=\{0,2\}$ and let $y$ be the other outside vertex. In $H=\{x,y,1,3,4\}$, vertex $1$ sees $3,4$ in blue and $x$ sees all three. The shift bounds and independence show that $y$ sees at most one of $1,3,4$ in red, in which case $xy$ is blue. Thus the possible blue omissions in $H$ are $34$ and at most one of $xy,y1,y3,y4$. One omission or two disjoint omissions allow the degree-sum criterion. Otherwise by symmetry $34,3y$ are missing. Then $2y$ is blue, and the blue path $y,1,3,x,4$ forces $24$ red. A red $0y$ would give $0,x,2,4,3,y,0$ in red, so $0y$ is blue too. The three further blue paths
+\[
+ y,4,x,3,1\qquad y,4,1,3,x\qquad y,4,x,1,3
+\]
+give all remaining terminal choices. Neither $0$ nor $2$ can have a second blue neighbour in $H$. Exchange colours and take $H$ as the large part. This completes the partition proof. \hfill$\square$
+
+\section{Feasibility for the remaining cycle pairs}\label{other}
+For completeness we give the remaining feasibility tests. The last column concerns the ordinary problem only. Write $M$ for an arbitrary matching, possibly empty. Isolates may always be added to reach order $N$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+$(n,s)$&$N$&Feasible $F$&$r_*$\\\midrule
+$(3,3),(4,4)$&5&$|E(F)|=0$&5\\
+$s$ odd, $n\ge4$&$2n-2$&$|E(F)|\le1$&$n+1$\\
+$(5,4)$&6&$|E(F)|\le1$&5\\
+$s=4,\ n\ge6$&$n$&$M\ \yes\ M\sqcup P_3$&5\\\bottomrule
+\end{tabular}
+\end{center}
+
+\step{Odd $s$, $n\ge4$.} If neither colour is bipartite, a colour with more than half the edges has circumference at least $n$ by Erd{\H{o}}s--Gallai and contains its target by Brandt's theorem. If each has exactly half, use $\lceil2N/3\rceil\ge n$ and Brandt again. Hence one colour is bipartite. If blue is bipartite, its two sides must each be red cliques of order $n-1$. If red is bipartite then $n=s$ and the roles reverse. Two crossings of the clique colour would close a cycle on $n$ vertices, using a spanning path on one side if they meet, or paths on $2$ and $n-2$ vertices otherwise. Thus at most one is allowed, and any prescribed single edge can serve. This is the ordinary balanced structure of \cite{zbc,han} with an optional wild crossing.
+
+In the ordinary problem a new vertex sees at most one vertex per clique in the clique colour. For $s\ge5$, the opposite colour cannot reach both cliques, by the alternating path argument with $(s-1)/2$ vertices on each side. For $s=3$ every pair of opposite-side neighbours in the bipartite colour must span the unique missing crossing, giving degree at most four when both sides are met in that colour. Thus degree is at most $n$. Joining a whole side in the bipartite colour and one opposite vertex in the clique colour with all crossings in the bipartite colour attains $n$.
+
+\step{The pair $(5,4)$.} The bipartite arguments for odd $n$ in Appendix~\ref{app} work with $k=2$, and only the balanced partition has order six. If neither colour is bipartite the same density argument gives a red four-cycle by $R(C_4,C_4)=6$, with no longer red cycle. Write $x,y$ for the outside vertices. Two common blue neighbours on the cycle suffice. Otherwise Lemma~\ref{switch} forces $|Q_{xy}|=3$, with $S_x=\{0,2\}$, $S_y=\{1\}$ up to symmetry. Then $y,3,1,x,y$ is blue by the shift and distance rules. This leaves only the balanced partition, as claimed.
+
+\step{Short quadrilateral, $n\ge6$.} Resolve all wild edges red. By Wu, Sun and Radziszowski \cite[Theorem 1]{wu} there is a vertex $v$ with red degree at most one, unchanged on restoring the template. If $v$ sees everyone in blue, the other blue edges form a matching to avoid a blue quadrilateral. At most one wild edge meets $v$. If $v$ misses $z$ in blue, no wild edge meets $v$, the blue graph outside $v,z$ is a matching and $z$ sees at most one vertex there in blue. Both cases give the stated form. Conversely let $v$ be an end of the path if present, or any vertex otherwise. Make ordinary edges at $v$ blue and all others red. Its red degree is at most one and the blue graph off $v$ is a matching. All quadrilateral star-critical values in the table are from \cite[Theorem 2]{wu}.
+
+\step{The five-vertex hosts.} A wild edge gives one colour at least six edges. Call it red and choose a vertex of maximum red degree, at least three. For triangles, degree four leaves at most four red edges, while degree three forces a blue triangle among its neighbours. For quadrilaterals, at degree three the neighbourhood contains at most one red edge and the last vertex has at most one red neighbour there, giving at most five edges. At degree four the remaining red edges form a matching, necessarily perfect, leaving a blue quadrilateral. Complementary pentagons suffice for the empty prescription. For triangles a duplicate of a vertex with the original--duplicate edge absent gives safe degree four, and $R(C_3,C_3)=6$ finishes the argument.
+
+\clearpage
+\section*{AI use and human understanding}
+OpenAI's ChatGPT generated most of the manuscript and was extensively involved in developing the arguments, searching the literature, reviewing proofs, writing and running the computational checks, and preparing the Lean formalization. The human contributor understands parts of the work. No claim is made that a human has independently verified the entire paper.
+
+\step{Scope of formalization.} The Lean 4.19.0 development uses the standard library. The entry point \texttt{A5Manuscript.lean} imports \texttt{A5.HFS.mainUnconditional} (Theorem~\ref{main}) and \texttt{A5.paperStructure} (Theorem~\ref{str}). The project also covers the matching and obstruction results, both enumerations, the finite catalogues and the cycle pairs in Appendix~\ref{other}. The clean build recorded in \texttt{anc/clean-build.log} compiled all 1,919 project modules and passed 631 required axiom checks. This verifies the formal statements. It does not certify the prose, bibliographic attributions or search implementations.
+
+\step{Reproduction.} From \texttt{anc/}, run \texttt{python restore.py} to reconstruct the modules from UTF-8 JSON Lines and check their hashes. In the resulting \texttt{A5-Lean/} directory run \texttt{python verify\_current.py} with Python 3.10 or later in UTF-8 mode and the pinned Lean release. The source subset retains all build inputs. The restored manifest lists just these inputs.
+
+\begingroup\footnotesize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{br} S. Brandt. A sufficient condition for all short cycles. \emph{Discrete Appl. Math.} 79 (1997), 63--66.
+\bibitem{wild} N. Crawford, A. Dawkins, E. Heath, O. Henderschedt and C. Schwieder. Wild-matching Ramsey numbers. \href{https://arxiv.org/abs/2612.40025}{arXiv:2612.40025} (2026).
+\bibitem{dz} T. Dzido. \href{https://annals-csis.org/Volume_37/drp/pdf/8192.pdf}{Star-critical Ramsey numbers for hexagon}. \emph{Ann. Comput. Sci. Inf. Syst.} 37 (2023), 75--80.
+\bibitem{eg} P. Erd{\H{o}}s and T. Gallai. On maximal paths and circuits of graphs. \emph{Acta Math. Acad. Sci. Hungar.} 10 (1959), 337--356.
+\bibitem{template} V. Falgas-Ravry, K. O'Connell and A. Uzzell. Multicolour containers, extremal entropy and counting. \href{https://arxiv.org/abs/1801.05195}{arXiv:1801.05195} (2018).
+\bibitem{fls} R. J. Faudree, L. Lesniak and I. Schiermeyer. \href{https://www.sciencedirect.com/science/article/pii/S0012365X08003737}{On the circumference of a graph and its complement}. \emph{Discrete Math.} 309 (2009), 5891--5893.
+\bibitem{fs} R. J. Faudree and R. H. Schelp. \href{https://doi.org/10.1016/0012-365X(74)90151-4}{All Ramsey numbers for cycles in graphs}. \emph{Discrete Math.} 8 (1974), 313--329.
+\bibitem{gal} P. Gallego Chac{\'o}n. Wild-matching Ramsey numbers for cycles. Version 2.0.2, \href{https://zenodo.org/records/25691504}{Zenodo record 25691504} (2026).
+\bibitem{hr} P. Hanlon and R. W. Robinson. \href{https://doi.org/10.1016/0095-8956(82)90048-X}{Counting bridgeless graphs}. \emph{J. Combin. Theory Ser. B} 33 (1982), 276--305.
+\bibitem{han} M. Hansson. \href{https://doi.org/10.1016/j.dam.2017.12.019}{Generalised Ramsey numbers for two sets of cycles}. \emph{Discrete Appl. Math.} 238 (2018), 86--94.
+\bibitem{hook} J. Hook and G. Isaak. \href{https://www.sciencedirect.com/science/article/pii/S0166218X10003902}{Star-critical Ramsey numbers}. \emph{Discrete Appl. Math.} 159 (2011), 328--334.
+\bibitem{purple} T. Lesgourgues, A. Liebenau and N. Taylor. Ramsey with purple edges. \href{https://arxiv.org/abs/2505.01034}{arXiv:2505.01034} (2025).
+\bibitem{oeis} OEIS Foundation Inc. \emph{The On-Line Encyclopedia of Integer Sequences}. Entries \href{https://oeis.org/A001187}{A001187}, \href{https://oeis.org/A006129}{A006129}, \href{https://oeis.org/A059166}{A059166}, \href{https://oeis.org/A095983}{A095983} and \href{https://oeis.org/A143543}{A143543}.
+\bibitem{ro} V. Rosta. On a Ramsey-type problem of J. A. Bondy and P. Erd{\H{o}}s, I and II. \emph{J. Combin. Theory Ser. B} 15 (1973), 94--120.
+\bibitem{sj} Z. Shao and H. Jiang. Hamilton-connected cores and five cycle--wheel Ramsey numbers. \href{https://arxiv.org/abs/2609.39508}{arXiv:2609.39508} (2026).
+\bibitem{sun} Y. Sun and Y. Zhang. \href{https://doi.org/10.7151/dmgt.2599}{Star-critical Ramsey numbers of cycles revisited}. \emph{Discuss. Math. Graph Theory} 46 (2026), 225--235.
+\bibitem{wu} Y. Wu, Y. Sun and S. P. Radziszowski. \href{https://www.sciencedirect.com/science/article/pii/S0166218X15000049}{Wheel and star-critical Ramsey numbers for quadrilateral}. \emph{Discrete Appl. Math.} 186 (2015), 260--271.
+\bibitem{zbc} Y. Zhang, H. Broersma and Y. Chen. \href{https://ris.utwente.nl/ws/portalfiles/portal/6412631/DAMpaper-Ramsey2016.pdf}{On star-critical and upper size Ramsey numbers}. \emph{Discrete Appl. Math.} 202 (2016), 174--180.
+\end{thebibliography}
+\endgroup
+
+\end{document}

@@ -1,0 +1,27 @@
+import A5AppendixQuadrilateral
+#print axioms A5.App.FQuadStar.impossible
+#print axioms A5.App.quadSixStarUpper
+#print axioms A5.Quad.uniqueCommon
+#print axioms A5.Quad.mooreBound
+#print axioms A5.Quad.maxNeighbours
+#print axioms A5.Quad.highDegree
+#print axioms A5.Quad.lowCliqueVertex
+#print axioms A5.Quad.lowIff
+#print axioms A5.Quad.leafOfLow
+#print axioms A5.Quad.awayNoFour
+#print axioms A5.Quad.safeOfLeaf
+#print axioms A5.Quad.motifOfLeaf
+#print axioms A5.Quad.leafOfMotif
+#print axioms A5.App.FQuadSix.impossible
+#print axioms A5.App.FQuadSeven.impossible
+#print axioms A5.Quad.lowSix
+#print axioms A5.Quad.lowSeven
+#print axioms A5.Quad.lowAll
+#print axioms A5.Quad.lowOfSafe
+#print axioms A5.Quad.quadrilateralFeasible
+#print axioms A5.Quad.oreForbidden
+#print axioms A5.Quad.highStarUpper
+#print axioms A5.Quad.fourStar
+#print axioms A5.Quad.quadrilateralStar
+#print axioms A5.Quad.quadrilateralOrder
+#print axioms A5.Quad.appendixQuadrilateral

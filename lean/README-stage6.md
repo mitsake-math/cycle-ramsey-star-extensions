@@ -1,0 +1,13 @@
+# A5 · structural classification closure / 原创结构分类已闭合
+
+**Newest main entry: `A5.mainFromClassical` in `A5StructuralClosure.lean`.** Every structural, endpoint-path and star-extension input of the original main formalization has now been discharged. The formula is still conditional on **four explicitly named classical graph results**; no verification of the full paper without hypotheses is claimed.
+**最新入口：`A5StructuralClosure.lean` 中的 `A5.mainFromClassical`。** 初版主定理的分区、指定端点路径和星延拓上界前提均已消除。一般公式仍以**四项具名经典图论结果**为条件，不宣称整篇论文已无条件形式化。
+
+**Run:** extract the archive, put the official Lean 4.19.0 binary on PATH, then run `python verify_current.py` from `A5-Lean`. This checks SHA-256 file hashes, rebuilds every project module in a fresh temporary directory with warnings as errors, rejects proof holes/untrusted evaluators, and requires the standard-axiom audits. No solver, network, Mathlib or third-party Lean source is needed. The older documentation and entry points describe their respective earlier milestones.
+**复验：** 解压文件，在 PATH 中放置官方 Lean 4.19.0，从 `A5-Lean` 运行上述命令。脚本将查验文件哈希、在空目录编译所有项目模块（警告即失败）、拒绝未填证明和未信任的执行机制，并检查公理清单。没有依赖外部求解器、网络、Mathlib 或第三方 Lean 代码。其他入口属于较早检查点。
+
+**What the last branch now proves:** the adjacent-neighbour Hall equality; the common full union of size m+1; the reverse-orientation proof excluding three neighbours at the second exterior vertex; the two-fault colour-exchange block when that vertex has a single neighbour; and a concrete forbidden blue cycle, with all vertices distinct, when it has exactly two. `A5.partitionFromLongest` now derives a partition from safety and the longest monochromatic cycle of the stated length, without any auxiliary structural assertion.
+**最后一处分支：** 相邻外邻域的 Hall 临界等号、大小为 m+1 的公共并集、用反向圈排除第二外点有三邻点；其仅一个邻点时证明只差两条蓝边从而得到换色分区；恰有两个时构造顶点全异且长度正确的禁蓝圈。`A5.partitionFromLongest` 在既定长度最长单色圈和安全染色的假设下直接推出分区，不再输入分类断言。
+
+**Exactly which four results are parameters (not axioms):** `A5.BrandtInput` (short cycles in a dense nonbipartite graph); `A5.EGInput` (Erdős–Gallai circumference); `A5.EvenRamseyInput` (Rosta/Faudree–Schelp ordinary even-cycle Ramsey upper bound); `A5.ComplementCircInput` (Faudree–Lesniak–Schiermeyer circumference of graph or complement). No project proof of these four is asserted in this checkpoint. `A5.sixDiagonalComplete` remains unconditional for (6,6). The separate additional cycle-pair appendix and orbit computations are not wholly certified; no paper or public posting is included.
+**准确剩余：** Brandt 稠密非二分图的短圈定理、Erdős–Gallai 周长界、Rosta / Faudree–Schelp 的偶偶圈 Ramsey 上界以及 Faudree–Lesniak–Schiermeyer 图与补图周长界。这些均为定理参数而非公理；本包没有把文献引用当成 Lean 证毕。七顶点 (6,6) 主结论仍无条件。其他圈对附录和轨道枚举未宣称全部验证；没有发布论文或公开仓库。

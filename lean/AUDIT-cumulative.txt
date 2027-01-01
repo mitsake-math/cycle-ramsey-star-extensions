@@ -1,0 +1,8 @@
+'A5.mainForOrderAtMostFourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.mainFromTightSkip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.TCount.globalTWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.TCount.enumeratesT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.App.appendixFiveFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.ColourWords.freeTemplateWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.ColourWords.totalCrossWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.ColourWords.choiceND' depends on axioms: [propext, Quot.sound]

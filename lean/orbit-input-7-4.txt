@@ -1,0 +1,24 @@
+n=7 s=4 N=7
+order 1 ordinary orbits 1
+order 2 ordinary orbits 2
+order 3 ordinary orbits 4
+order 4 ordinary orbits 8
+order 5 ordinary orbits 18
+order 6 ordinary orbits 44
+order 7 ordinary orbits 12
+partitions=1 orbits=58
+j=0 labelled=7084 orbits=12
+j=1 labelled=19782 orbits=21
+j=2 labelled=19110 orbits=17
+j=3 labelled=7035 orbits=7
+j=4 labelled=630 orbits=1
+total=53641 orbits=58 distinctF=1282 shapes=7
+D=3 #types=4 #labelled=1155
+D=4 #types=3 #labelled=127
+F 4 1
+F 4 21 0-6
+F 4 105 1-2 0-6
+F 3 105 1-2 3-4 0-6
+F 3 315 1-2 3-4 0-6 5-6
+F 3 630 1-2 0-6 3-6
+F 3 105 0-6 1-6

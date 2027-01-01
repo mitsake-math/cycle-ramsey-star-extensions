@@ -1,0 +1,13 @@
+# A5 · checked Lean checkpoint 3
+
+**Newest proof entry: `A5.mainFromCycleInputs` (`A5Milestone3.lean`).** The degree formula and parameter range are unchanged. The former structural partition input has been removed for **every unequal target pair** n>2k. An earlier seven-vertex specialization `A5.sixDiagonalComplete` still proves the (6,6) case without external graph results. This is not yet a fully formalized manuscript.
+**最新入口：`A5Milestone3.lean` 中的 `A5.mainFromCycleInputs`。** 度数公式和参数范围未改，对**所有不等目标 n>2k** 不再假设分区。先前七顶点的 (6,6) 特例仍是无外部图论输入的完整结论。整篇论文并未全部形式化。
+
+**Reproduce:** unpack the ZIP, install the official Lean 4.19.0 and Python 3.9+, then run `python verify_extended.py` with `lean` on PATH. This rebuilds all old and new modules from source in a fresh directory, with no external solver, Mathlib, or network use. The scripts in earlier READMEs validate earlier checkpoints only. All sources, the module list, axiom audit and SHA256SUMS are included.
+**复验：** 解压后将官方 Lean 4.19.0 和 Python 3.9+ 放入 PATH，运行上述命令。会依赖顺序从源代码严格重编，无需外部求解器、Mathlib 或网络。其他 README 中的旧入口只检验早期里程碑。
+
+**Exactly proved:** Given a safe colouring with n>2k, a red cycle of length n−1 and no red cycle of length n+1, `A5.unequalRaw` derives an actual partition with that cycle as the inner side and k−1 outside vertices, each with at most one red neighbour on it. All relative lengths are handled. The latest proof covers the borderline gap estimates, both shifted-pair configurations and the seven-cycle with two exterior points. The proof also gives a partial diagonal result `A5.diagonalSmallRaw`: k≥6 and no exterior triple around the given red (2k−1)-cycle (and no red (2k+1)-cycle) suffice. General k≥6 is *not* concluded without these premises.
+**实际结论：** 对 n>2k 的安全染色，给出一条红 (n−1) 圈并排除红 (n+1) 圈，`A5.unequalRaw` 即实际构造所需分区：该圈为内侧，恰有 k−1 个外点，跨部红度均不超过 1。临界空隙大小、两种邻点移位情形以及只有两个外点的七圈都已处理。对角部分另证 k≥6、指定红 (2k−1) 圈外无三红邻点且无红 (2k+1) 圈时，分区成立；没有把这说成无条件完成一般对角。
+
+**Two outstanding inputs of the main theorem:** (1) `NearCycleInput` for n>2k: existence of a red (n−1)-cycle and absence of a red (n+1)-cycle for the remaining colourings (odd targets already reduce to nonbipartite in both colours); (2) `DiagonalPartition` for n=2k and k≥4. They are explicit theorem arguments, not declarations of axioms. The manuscript's classical cycle-Ramsey, density/circumference inputs are not supplied as unverified Lean declarations. Nor is the entire supplementary enumeration and the remaining-cycle-pair appendix certified. No paper or repository publication is included.
+**主定理的两个剩余输入：**（1）不等目标的 `NearCycleInput`：在余下的染色中存在红 (n−1) 圈且无红 (n+1) 圈；奇数目标已消去两色任一二分的情形。（2）n=2k 且 k≥4 的 `DiagonalPartition`。二者都是定理参数，并非自定义公理。论文所用经典圈 Ramsey、密度及最长圈结论没有伪装成已证 Lean 声明；附录计数与其他圈对也未宣告全面完成。本包不含论文，未向 GitHub 或投稿平台发布。

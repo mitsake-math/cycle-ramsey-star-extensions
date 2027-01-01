@@ -1,0 +1,9 @@
+# A5 Lean: Erdős–Gallai / 第八阶段
+The release entry point is `A5.mainFromBrandtAndComplement` in `A5DensityClosure.lean`. Only Brandt's weak pancyclicity theorem and the graph/complement circumference bound remain mathematical inputs. The (6,6) result is unconditional. Run `python verify_current.py` from the extracted A5-Lean directory with official Lean 4.19.0 on PATH, without needing network or third-party packages.
+本包主入口是 `A5DensityClosure.lean` 中的 `A5.mainFromBrandtAndComplement`。经典条件只余 Brandt 弱泛圈定理及图/补图周长界；(6,6) 特例无条件。进入解压后的 A5-Lean 目录，保证 PATH 有官方 Lean 4.19.0，运行 `python verify_current.py`。不需要联网，也不依赖第三方包。
+
+`A5.erdosGallaiProved` now proves the full classical bound on every finite induced vertex list: if twice the edge count exceeds (n−1)(d−1), d≥3, there is a cycle of length at least d. Fix a root and group all endpoints of maximal paths from that root. Rotating a path at each neighbour of its endpoint injects these neighbours into the endpoint set on a short suffix. This bounds the full degree plus the degree to the retained set at each removed endpoint by d−1; double-count and induct after deleting the whole endpoint batch. This proof does not use Brandt, Ramsey or graph/complement circumference, and does not call any prover outside Lean.
+`A5.erdosGallaiProved` 已证明完整的经典周长界：任意有限诱导顶点列上，若两倍边数超过 (n−1)(d−1)、d≥3，就有长至少 d 的圈。固定根，收集所有从根出发最长路的端点；沿端点邻点旋转最长路，把邻点单射到一段短后缀上的端点集合。由此每个被删端点的总度数加上保留集中的度数至多 d−1。整批删去端点、双计数并归纳即得。证明不依赖 Brandt、Ramsey 或图/补图周长界，也不调用外部证明器。
+
+Mathematical inspiration for the rooted-path rotation/group deletion: R. Adak & L. S. Chandran, *Vertex-Based Localization of Erdős–Gallai Theorems for Paths and Cycles*, https://arxiv.org/abs/2504.01501. All Lean code for this step is new and is checked by the Lean kernel. For scope beyond the main theorem, see manuscript-scope.md.
+固定根旋转及分批删点的数学思路参考 Adak 与 Chandran 的论文（上方链接）；本阶段 Lean 代码独立编写，交由内核核验。主结果之外的覆盖边界见 manuscript-scope.md。

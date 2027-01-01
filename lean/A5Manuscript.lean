@@ -1,0 +1,30 @@
+import A5LiteralMinimalObstructions
+import A5MatchingOrbitCount
+import A5BridgeFastAlgorithm
+import A5TableAllSpectra
+import A5AppFiveFourMax
+import A5AppendixOddUpper
+import A5AppendixQuadrilateral
+import A5CertifiedConsequences
+/-! Single import for the paper-level and finite-catalogue endpoints. -/
+#check A5.HFS.mainUnconditional
+#check A5.paperStructure
+#check A5.exactSixStructure
+#check A5.nestedEndpointsIff
+#check A5.degreesThroughMaximum
+#check A5.ordinaryOrderUnconditional
+#check A5.ordinaryStarUnconditional
+#check A5.Components.minimalPaper
+#check A5.Fib.matchingUnconditional
+#check A5.Equality.exactlyOne
+#check A5.Equality.exactlyTwo
+#check A5.Components.paperPolynomial
+#check A5.FiniteCheck.ordinaryClassCounts
+#check A5.Quad.appendixQuadrilateral
+
+#check A5.Components.allTwelveSpectra
+#check A5.BridgeTree.fastBCorrect
+#check A5.BridgeTree.bridgeAlgorithmsAgree
+#check A5.App.appendixFiveFour
+#check A5.AppOdd.oddPairMaximum
+#check A5.AppOdd.oddOrdinaryOrder

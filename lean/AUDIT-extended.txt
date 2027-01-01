@@ -1,0 +1,11 @@
+'A5.unequalRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.diagonalSmallRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.mainFromCycleInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+A5.mainFromCycleInputs {V : Type} [DecidableEq V] (H : A5.Host V) {F : A5.Graph V} (sf : A5.Simple F) {k n : Nat}
+  (hk : 3 ≤ k) (hn : 2 * k ≤ n) (order : H.all.length = A5.CriticalSize n k)
+  (unequal : 2 * k < n → A5.NearCycleInput F n k) (diagonal : n = 2 * k → 4 ≤ k → A5.DiagonalPartition F k) :
+  (n % 2 = 1 ∧ n < 3 * k → (A5.Feasible F n k ↔ A5.Single F) ∧ (A5.Single F → A5.Maximum F n (2 * k) (2 * k))) ∧
+    (¬(n % 2 = 1 ∧ n < 3 * k) →
+      (A5.Feasible F n k ↔ A5.RankTest F (n - 2)) ∧
+        (n % 2 = 1 ∧ n = 3 * k ∧ A5.Single F → A5.Maximum F n (2 * k) (2 * k)) ∧
+          (¬(n % 2 = 1 ∧ n = 3 * k ∧ A5.Single F) → A5.RankTest F (n - 2) → A5.Tiers F n k))

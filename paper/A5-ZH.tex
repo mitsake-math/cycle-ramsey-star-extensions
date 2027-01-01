@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper,scheme=plain,fontset=fandol]{ctexart}
+\usepackage[margin=28mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,graphicx,xcolor,tikz,fancyhdr}
+\usepackage{lmodern}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{183249}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\newcommand{\shorttitle}{指定万能边的星扩张}
+\newcommand{\maintitle}{指定万能边的两环 Ramsey 临界染色\\及其星扩张}
+\hypersetup{pdftitle={\shorttitle},pdfauthor={m1tsake}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}\shorttitle}
+\fancyhead[R]{\small\color{sea}30 DEC 2026}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .5ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.8ex}{.6ex}
+\setlist{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom\widowpenalty=9000\clubpenalty=9000
+\theoremstyle{definition}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newtheorem{prop}[thm]{命题}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\bs}{\setminus}
+\newcommand{\cb}[2]{\binom{#1}{#2}}
+\newcommand{\sS}{\mathcal S}\newcommand{\sT}{\mathcal T}
+\newcommand{\A}{\mathrm{A}}\newcommand{\B}{\mathrm{B}}
+\newcommand{\yes}{\mathrel{\text{或}}}
+\renewcommand{\proofname}{证明}\renewcommand{\refname}{参考文献}\renewcommand{\figurename}{图}\renewcommand{\tablename}{表}\linespread{1.09}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{sea}组合数学 \quad / \quad 中文译稿 \hfill m1tsake \hfill 2027 年 1 月 1 日}
+\par\vspace{3pt}\hrule
+\begin{center}\vspace{5pt}{\LARGE\bfseries\color{ink}\maintitle\par}\end{center}
+\noindent\textbf{摘要}\quad 在比 $C_n$ 对 $C_{2k}$ 的 Ramsey 数少一个顶点的完全图上，指定图 $F$ 的每条边均可使用红蓝两色。本文确定 $n\ge2k\ge6$ 时新增顶点仅以单色边接入的最大安全度数。若 $n$ 为奇数且 $n<3k$，可行的指定图恰为至多一条边的图；其余情形，可行性等价于图秩小于 $k$，或图秩等于 $k$ 且有桥。若 $n$ 为奇数且 $n\le3k$，指定图至多一条边时最大度数为 $2k$；其余可行情形，最大度数属于 $\{k,k+1,k+2\}$，由支撑点数和两个分量条件决定。我们分类染色模板，按度数统计有标号的指定图，并恢复普通星临界数。
+\par\smallskip\noindent{\small\textbf{MSC 2020.} 05C55, 05C38, 05C30。\quad\textbf{关键词：} 环 Ramsey 数，万能边，星临界 Ramsey 数。}
+\par\smallskip\noindent{\small 本译稿依据 \href{https://hexagonmath.org/2612.12140v1}{Hexagon 2612.12140v1} 的 2026 年 12 月 30 日审定英文版更新；英文版为正式公开预印本，中文译稿仅供阅读。}
+\section{星扩张问题}
+在 $K_{10}$ 上留下四条边允许任意选色，其余边各定一色，要求无论怎样选都不出现单色八环。若四条边两两独立，新增顶点最多接四条边。若把它们连成一条路，就能接五条。两个森林的秩都是四，只有后者能通过删一条桥留下唯一一个非平凡分量，且该分量有四个顶点。
+\begin{figure}[h!]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,dot/.style={circle,fill=ink,inner sep=2pt},edge/.style={draw=sea,line width=1.25pt}]
+\foreach \x in {-1.23,-.41,.41,1.23}{\draw[edge] (\x,0) node[dot]{} -- (\x,.78) node[dot]{};}
+\draw[edge] (3,0) node[dot]{} -- (3.8,.78) node[dot]{} -- (4.6,0) node[dot]{} -- (5.4,.78) node[dot]{} -- (6.2,0) node[dot]{};
+\draw[edge] (8.55,0) node[dot]{} -- (9.85,0) node[dot]{} -- (9.2,.92) node[dot]{} -- cycle;
+\foreach \x/\g/\d in {0/4K_2/4,4.6/P_5/5,9.2/K_3/6}{\node[ink] at (\x,-.5) {$\g\quad D=\d$};}
+\end{tikzpicture}
+\caption{$(C_8,C_8)$ 的三个指定图。宿主均为 $K_{10}$，略去孤立点。}\label{fig:three}
+\end{figure}
+
+令 $n\ge s\ge3$，$N=R(C_n,C_s)-1$。称满足 $R\cup B=K_N$ 的两个生成子图 $R,B$ 为一个染色模板。交图 $F=R\cap B$ 的边称为万能边。若 $R$ 中没有 $C_n$，$B$ 中没有 $C_s$，则称模板安全。环均为简单环，允许有弦。若有标号图 $F$ 恰为某个安全模板的交图，则称 $F$ 可行。下文说一条边为红色时允许它兼有蓝色，强调只有红色时称它为纯红边。
+
+对可行的 $F$，添加顶点 $v$，其红、蓝邻集互不相交。记 $D(F)$ 为安全时 $v$ 的最大度数。取最大值时，交图为 $F$ 的旧模板、新点邻集和新边颜色均可选。等价地，在同一个扩张宿主上取两种安全的普通染色，红边集一个包含另一个，差集恰为 $E(F)$。把万能边全取蓝或全取红便得到这两个端点。反过来，每个颜色图都包含在该色较大的端点图中。因此度数达到 $D(F)+1$ 就必然出现目标环，较小度数均可通过选择适当的邻集实现。若 $F$ 不可行，则不定义 $D(F)$。
+
+\subsection{度数公式}
+主体证明中 $s=2k\ge6$。记 $q=n-1$，$m=k-1$，$h=|\{u:d_F(u)>0\}|$，$r=N-c(F)$。这里 $c(F)$ 计入孤立点，因此 $r$ 是生成森林的边数。由 Rosta 和 Faudree--Schelp 的环 Ramsey 定理 \cite{ro,fs}，
+\[
+ N=\begin{cases}q+m& n\equiv0\pmod2,\\
+ \max\{q+m,4k-2\}& n\equiv1\pmod2.\end{cases}
+\]
+
+秩为 $k$ 时使用以下两项条件。分量的阶指顶点数。
+\begin{enumerate}[label=\textbf{\Alph*.}]
+\item 删去某条桥后，恰好只剩一个非平凡连通分量，其阶为 $k$。
+\item 存在一个 $m$ 阶连通分量，删除它的全部顶点后恰好还剩两条边。这两条边允许相交。
+\end{enumerate}
+\begin{thm}[指定万能边的星扩张]\label{main}
+若 $n$ 为奇数且 $n<3k$，则 $F$ 可行当且仅当 $|E(F)|\le1$，此时 $D(F)=2k$。其余情形的可行条件为
+\begin{equation}\label{rank}
+ r\le m \quad\yes\quad (r=k\text{ 且 }F\text{ 有桥}).
+\end{equation}
+当 $F$ 可行时，若 $n=3k$ 为奇数且 $|E(F)|\le1$，取 $D(F)=2k$。满足 \eqref{rank} 的其余情况均有
+\begin{equation}\label{tiers}
+D(F)=\begin{cases}
+m+3 & h\le m,\\
+m+2 & h>m,\ r\le m,\\
+m+2 & r=k,\ \A\lor\B,\\
+m+1 & r=k,\ \neg\A\land\neg\B.
+\end{cases}
+\end{equation}
+\end{thm}
+即使固定支撑点数和匹配数，答案仍会不同。对 $(10,10)$，用一条桥连接两个互不相交的三角形，得到 $D=5$。改在缺一条边的 $K_4$ 的一个顶点上接出两条边的悬挂路，新增两个顶点，由 A 得 $D=6$。两图均有六个非孤立点、七条边、秩五、匹配数三。前一图的唯一一条桥分开两个三角形，两个分量判据均不成立。
+
+\subsection{与已有工作的关系}
+染色模板的一般定义见 \cite{template}。Lesgourgues、Liebenau 和 Taylor \cite[第 7 节]{purple} 讨论了指定紫边的问题。Crawford 等 \cite[第 4 节]{wild} 研究万能边组成最大匹配的模型，环的相关结果见 Gallego Chacón \cite{gal}。本文固定的万能边允许相交，优化的是新增星的度数。图 \ref{fig:three} 中即使是匹配，也未达到宿主的最大匹配规模。
+
+当 $F=\varnothing$ 时，阈值就是 Hook 和 Isaak \cite{hook} 定义的星临界数。本文的构造延伸了 Zhang、Broersma 和 Chen \cite[断言 1]{zbc} 以及 Dzido \cite[定理 17]{dz} 的构造。Sun 和 Zhang \cite[定理 1]{sun} 已解决普通问题的 $n\ge\max\{3k+1,2k+6\}$ 区间，本文沿用其后继集和度数论证的思路。Dzido \cite{dz} 给出了 $s=6$、$6\le n\le9$ 的普通数值，本文用到其中对角情形的上界。Shao 和 Jiang \cite[附录 A]{sj} 已给出 $(8,6)$ 和 $(9,6)$ 的普通临界染色分类。本文要判定给定交图时，两个端点染色能共同容许多大的星。
+
+\section{临界阶上的结构}\label{structure}
+$\sT$ 型由两个 $2k-1$ 阶纯蓝团组成。跨边除至多一条外全为纯红，例外边可为纯蓝或万能边。$\sS$ 型有分割 $U\sqcup X$，两部分大小依次为 $q,m$，每个 $x\in X$ 在 $U$ 中至多有一个红邻点。若 $u\in U$ 在 $X$ 中有蓝邻点，称其可接。此外至少满足以下一项。
+\begin{enumerate}[label=\textbf{\Roman*.},leftmargin=2.5em]
+\item $B[U]$ 至多有一条边。$R[X]$ 的每个分量在 $U$ 中合计至多有一个红邻点。
+\item 存在不可接点 $z\in U$。$U$ 内经过 $z$ 和避开 $z$ 的蓝边各至多一条。
+\item $(n,s)=(6,6)$，$X=\{x,y\}$。蓝色跨边恰缺 $xd,ye$，其中 $d\ne e$。$U$ 内蓝边至少两条，且均位于 $W=U\bs\{d,e\}$ 内。若 $xy$ 可红，则 $R[W]$ 无边。
+\end{enumerate}
+\begin{thm}[结构分类]\label{str}
+所有安全模板恰为下列各型。当 $n=2k$ 时还允许整体换色。
+\[
+\begin{array}{c|c}
+ n\equiv1\pmod2,\ n<3k &\sT\\
+ n\equiv1\pmod2,\ n=3k &\sT\ \yes\ \sS\\
+ n\equiv0\pmod2\ \yes\ n>3k &\sS
+\end{array}
+\]
+\end{thm}
+证明中较长的分割论证放在附录 \ref{app}。那里证明除 $\sT$ 型外，恰在允许 $\sS$ 的范围内需要考虑上述跨边度数限制。下面从这个限制推出 I 至 III。
+
+\begin{proof}[定理 \ref{str} 的证明，分割以后的部分]
+任意两个不同的 $U$ 点在 $X$ 中的蓝邻集之并为 $X$，故至多有一个不可接点。把 $X$ 排成圆周，$m=2$ 时也有两个不同空位。每个空位填一个公共蓝邻点时，除去预留顶点，至多再排除两个 $U$ 点。若能在这些空位中额外用上两个点，便得到蓝 $2m+2$ 环。
+
+\step{两条不交蓝边。}若四端均可接，就把两边分别放入两个空位。$m\ge4$ 时，任意两个候选集之并都是 $X$，由 Hall 定理可给四端分配不同的外点，再把每条边对应的两个外点排在一起。$m=2$ 时由同一性质分别定向即可。$m=3$ 时要构成 $x_1abx_2cdx_3$。若某端 $a$ 只有一个选择 $x_1$，则另两个外点均蓝接其余三端。否则先选 $x_2$，给两条边定向使它蓝接 $b,c$。余下两端在 $\{x_1,x_3\}$ 中的候选集均非空，且并集为该二元集。若还有 $m-2$ 个空位待填，每处至少有 $q-6\ge2m-5\ge m-2$ 个选择，依次填入即成禁环。
+
+\step{一条蓝色三点路。}若两端可接，可分配不同外点。$m\ge3$ 时其余 $m-1$ 个空位各有至少 $q-5\ge2m-4\ge m-1$ 个选择。$m=2,q\ge7$ 时也够用。若 $z$ 不可接，接 $z$ 的跨边全为纯红，其余跨边全为纯蓝。即使 $q=5$，路外仍有一个不同于 $z$ 的公共蓝邻点。故不能有两条蓝边均避开 $z$ 或均经过 $z$，这就得到 II。
+
+若全体可接且 $B[U]$ 至少有两条边，只剩 $m=2,q=5$。三点路不能闭环，必因余下两点 $d,e$ 被不同外点漏掉。故每条三点路都占用同一个三点集 $W$。若再有伸出 $W$ 的蓝边，就会产生两条不交边或另一组三点路。若 $xy$ 及 $W$ 内的 $ab$ 同时可红，则 $xdabeyx$ 为红六环。这就得到 III。
+
+最后，若 $B[U]$ 至多一条边，而某个红分量附着到两个不同点，就能在它们之间找到一条内部有 $2\le t\le m$ 个 $X$ 点的红路。用 $U$ 内一条 $n-t$ 点红路闭合即可，因为 $4\le n-t\le q-1$ 且至多缺一边。若缺边有非指定端点就舍去该点，若缺边恰连两指定端点则不影响所求路。这就得到 I。
+
+反过来，$\sT$ 的红图二分，蓝色跨边至多一条，故安全。I、II 中经过 $X$ 的红环至多用一个 $U$ 点。II 中 $z$ 的蓝度至多为一，故用 $j$ 个外点的蓝环至多用 $j+1$ 个 $U$ 点，且 $B[U]$ 本身无环。III 中蓝六环要求 $B[U]$ 内有至少四点的路、两条不交边，或三点路加一个额外的公共蓝邻点。三点路用尽 $W$，三种情况均不可能。红六环则需要 $dxye$ 段及 $W$ 内一条红边，同样不可能。
+\end{proof}
+
+\section{可行性与最优星扩张}\label{extensions}
+\subsection{秩上界及其逆命题}
+在 I 中删去 $U$ 内可能存在的万能边。余图的每个分量至多含一个 $U$ 点，故其秩至多为其中的 $X$ 点数。在 II 中跨边均为单色，在 $U$ 内删至多一条万能边后，秩至多为 $(m-1)+1$。在 III 中跨边同样均为单色，删去可能的万能边 $xy$ 后只涉及三个点。每种情况都能删至多一边使秩不超过 $m$。删边降秩当且仅当该边是桥，故得 \eqref{rank}。
+
+反过来，若 $r=k$ 就删一条桥 $e$，否则不删边。给余下每个非平凡分量选根，桥端点所在的分量优先选该端点。把非根点放入 $X$，两个桥端点即使孤立也留在 $U$。删桥时恰好占满 $m$ 个位置。未删桥时非平凡分量至多占 $2r$ 个点，孤立点足够补满 $X$。普通边在 $U$ 内取红，其余取蓝，恢复 $F$ 全部万能边，即得 I。$\sT$ 只容许空图和单边图，把可能的一条边放在两团之间即可实现。在奇数分界 $n=3k$，这两类图均已满足 \eqref{rank}。
+
+\subsection{均分情形}
+在 $\sT$ 中，$v$ 在每团至多蓝接一点。若它在两团各有红邻点 $a,d$，可从每团取 $(n-1)/2\le2k-2$ 点，交替排成连接两端的红路。唯一可能缺失的红跨边若有非指定端点就避开它，若恰为 $ad$，该路本就不用它。经 $v$ 闭合即矛盾。故红邻点集中在一侧，$d(v)\le2k$。令所有跨边可红，指定边兼可蓝，再让 $v$ 红接整个第一团、蓝接第二团一点即可取等 \cite[定理 17]{dz}，此时红图仍二分。
+
+\subsection{何时能达到 \texorpdfstring{$m+3$}{m+3}？}
+以下使用一个初等判据。若 $t$ 阶图中每对非邻点度数和至少为 $t+1$，则任意两点间都有覆盖全图的路，即图是 Hamilton 连通的。添加一个只与指定两端相邻的新点，再补齐原图。逆序撤销补边，若某步把 Hamilton 环断为 $p_1\ldots p_{t+1}$，由度数和可取下标 $i$ 使 $p_1p_{i+1}$ 与 $p_ip_{t+1}$ 均存在，从而恢复环。最后删去新点即可。
+
+$\sS$ 中若 $q\ge7$，则 $R[U]$ 至多缺两条边，非邻点度数和至少为 $2(q-1)-3\ge q+1$。$q=5$ 对应 $(6,6)$。若 $|E(F)|\le1$，任取万能边的一种颜色，由 \cite[推论 16]{dz} 得 $d(v)\le5$，下文构造达到五，这些情况单独结案。若 $|E(F)|\ge2$，I 中至多缺一条红边。II 中若 $U$ 内有两条蓝边，则至少一条为万能边。III 中 $xy$ 不能红，否则只有 $xy$ 可能为万能边，故三点集内至少有两条万能边。三种情形的 $R[U]$ 均至多缺一边，从而 Hamilton 连通。
+
+在上述可用 Hamilton 连通性的情形，$v$ 在 $U$ 中至多红接一点。若 $v$ 在 $U$ 内蓝接两个可接点 $a,b$，可给它们分配不同的蓝邻点 $x_1,x_2\in X$。把 $x_1avbx_2$ 放入 $X$ 的循环次序。排除 $a,b$ 后每个剩余空位至少有 $q-4\ge m-1$ 个选择，故能闭合蓝 $C_{2k}$。因此 $v$ 在 $U$ 中至多蓝接两点，若有两点则必有一个不可接。于是 $d(v)\le m+3$。相关度数论证见 \cite[断言 11、12、17]{sun}。
+
+取等迫使 $v$ 接满 $X$，蓝接不可接点 $z$ 和另一点 $a$，红接第三点 $b$。若有 $x\in X$ 使 $vx$ 为红，则用 $U$ 中从 $z$ 到 $b$ 的 $q-1$ 点红路闭合 $bvxz$。当 $q\ge7$ 时，删一个非端点仍满足上述判据。当 $q=5$ 时，照前述方法尽量舍去缺边的非指定端点。因此 $vX$ 全蓝。此时 $U$ 内任意蓝边都能给出蓝环。按该边经过 $z$、仅经过 $a$ 而避开 $z$、避开两者三种情况，分别从下列蓝段出发
+\[
+ vzp x_1,\qquad vap x_1,\qquad va x_1cd x_2 .
+\]
+依次经过剩余 $X$ 点，由 $x_m$ 直接回到 $v$。尚未连接的相邻外点之间各插入一个不同的未用 $U\bs\{z\}$ 点。总计用到 $m+1$ 个 $U$ 点，因 $q-1\ge m+1$ 而足够。因此 $B[U]$ 无边，万能边全部落在 $X$ 中。
+
+反之，若 $h\le m$，把支撑集放入 $X$。令 $U$ 为纯红团，$X$ 内全蓝且 $F$ 兼可红。跨边中仅接 $z$ 的为纯红，其余纯蓝。令 $v$ 蓝接 $X,z,a$，红接 $b$，其中 $z,a,b$ 互异 \cite[断言 1]{zbc}。新点红度为一。蓝图中 $z$ 度为一且 $U$ 独立，蓝 $C_{2k}$ 只能在 $U$ 和 $X\cup\{v\}$ 间严格交替，但在 $v$ 处无法做到。
+
+\subsection{较低两档与桥的作用}
+若 $r\le m$，用前面的选根构造，让 $v$ 蓝接 $X$ 和一个 $U$ 点，再红接另一个 $U$ 点。严格交替仍不可能，故可达 $m+2$。若 $r=k$，用删桥构造，让 $v$ 蓝接 $X$，在 $U$ 中仅红接一点。经过 $v$ 的蓝环在 $X\cup\{v\}$ 内至少用两条边，在 $U$ 内至多用一条边。对环在两侧分别求度数和可知，两侧点数之差等于内部环边数之差。因此环长至多为 $2m+1$，可达 $m+1$。
+
+若 A 成立，按其指定的桥构造。删桥后唯一非平凡分量的根记为 $b$。让 $v$ 红接 $X$ 和 $b$，蓝接另一个 $U$ 点。若 B 成立，以指定分量为 $X$。在 $U$ 内余下的两条万能边中，取第一条不与第二条共有的一个端点 $z$。令普通边在 $U$ 内红、在 $X$ 内蓝，跨边接 $z$ 时纯红，其余纯蓝，得到 II。以 $z$ 代替 $b$ 使用同一颗星。两种情况下 $v$ 的蓝度均为一，经过它的红环至多有 $m+2$ 点。故任一条件均足以达到 $m+2$。
+
+\step{秩为 $k$ 时的必要性。}设 $d(v)\ge m+2$。当 $k=3$ 时，非平凡分量的阶只能是 $4$、$3+2$ 或 $2+2+2$。有桥的四点连通图必有叶子。因此前两种满足 A，最后一种满足 B。以下可设 $q\ge7$。若有不可接点 $z$，所有跨边均为单色。要在 $r\le(m-1)+2$ 中取等，必须使 $F[X]$ 连通且 $U$ 内有两条万能边，故得 B。
+
+全体可接时只剩 I。$U$ 内必有一条万能边 $e=cd$，且 $F-e$ 的秩为 $m$，故 $e$ 为桥。$F-e$ 的每个分量至多含一个 $U$ 点。由于秩等于 $|X|$，不能有分量完全落在 $X$ 内，孤立点也不行。因此每个外点在 $U$ 中都有唯一的根。若全部外点只对应一个根，即得 A。
+
+若至少两个根带有外点，由于 $U$ 中没有不可接点，两个邻点数上界迫使 $v$ 必接满 $X$ 且在 $U$ 中恰好红接 $b$、蓝接 $a$。选带有外点的两个不同根 $u,t$，使 $u\ne b$，在 $F-e$ 中取万能跨边 $ux,ty$。则 $x\ne y$。它们唯一可能的红跨边均为万能边，所以二者都蓝接整个 $U$。若 $vx$ 为红，就用红团 $U$ 内的 $q-1$ 点红路闭合 $bvxu$。故 $vx$ 为蓝。
+
+把 $X$ 排成以 $y$ 为首、$x$ 为尾的一列。若 $a$ 是 $e$ 的端点，从 $v$ 到 $a$，沿 $e$ 到另一端再到 $y$。否则从 $vay$ 开始，把 $cd$ 放在 $y$ 和下一个外点之间。该外点至少蓝接 $c,d$ 中的一点，$y$ 则两点皆接。两种情况分别剩 $m-1$ 或 $m-2$ 个空位，每处分别至少有 $q-4$ 或 $q-5$ 个选择。依次填入不同点，再由 $xv$ 闭合即成蓝 $C_{2k}$，从而排除多根情形。结合奇数分界处的 $2k>m+3$，定理 \ref{main} 得证。\hfill$\square$
+
+\begin{cor}\label{ordinary}
+当 $n\ge2k\ge6$ 时，普通星临界数为
+\[
+r_*(C_n,C_{2k})=D(\varnothing)+1
+=\begin{cases}2k+1&n\equiv1\pmod2,\ n\le3k,\\
+k+3&\text{其余情形}.\end{cases}
+\]
+\end{cor}
+例如 $r_*(C_{11},C_6)=6$，而 $r_*(C_9,C_6)=7$。在 $(8,8)$ 中，同构意义下只有 $4K_2$ 满足 $D=4$。秩的分拆 $4$ 和 $3+1$ 均给出 A。五点连通图中的桥切出一个顶点或两个顶点，两种情形均产生叶子。对 $2+2$，至少有一个分量是三点路。对 $2+1+1$，有两条孤立边。这两种都满足 B。仅余 $1+1+1+1$。此外，由最高档的取等证明，若 $F$ 是三角形，度数为六的安全星必须接满三角形的三个点。
+
+\section{指定图的极值推论}
+本节假设可行判据为 \eqref{rank}，包括奇数分界。若不可行的指定图删去任一条边即变得可行，就称它为极小强制图。
+\begin{prop}
+极小强制图恰为两类。一类是有 $k+1$ 条边的森林，另一类是秩为 $k$ 的无桥图，且每条边都属于某个二边割。
+\end{prop}
+\begin{proof}
+秩超过 $k$ 时，删去非桥仍不可行，故极小者必须是秩恰为 $k+1$ 的森林，这也显然充分。秩为 $k$ 时，不可行等价于无桥。删去 $e$ 不降秩，必须使另一条边 $f$ 变成桥，恰好意味着 $\{e,f\}$ 为二边割。
+\end{proof}
+\begin{prop}
+对 $1\le p\le k$，令 $j=\max\{1,2p-2-m\}$。在匹配数至少为 $p$ 的可行图中，
+\[
+ \max |E(F)|=\cb{m-j+2}{2}+j .
+\]
+\end{prop}
+\begin{proof}
+删至多一边使秩降至 $r'\le m$，匹配数仍至少为 $p-1$。若还有边，记正的分量秩为 $r_i$，$1\le i\le t$，则 $r'+t\ge2p-2$，故 $t\ge j$。各分量补成团，把超出一的秩集中到最大分量，得到
+\[
+ |E(F)|\le1+\sum_i\cb{r_i+1}{2}\le\cb{m-t+2}{2}+t\le\cb{m-j+2}{2}+j.
+\]
+余图无边时显然。取不交并 $K_{m-j+2}\sqcup jK_2$，因 $m+j+2\le3m+1\le N$ 可放入宿主。其匹配数为 $\lfloor(m+j+2)/2\rfloor\ge p$，删一条孤立边后秩为 $m$。
+\end{proof}
+
+\step{匹配数取等。}匹配是森林，故可行的匹配至多有 $k$ 条边。若含有大小为 $k$ 的匹配，再加一条边必连接该匹配的两个分量，因而增秩，故略去孤立点后 $F=kK_2$。在 I 中恰有一条在 $U$ 内，其余边把全部 $m$ 个外点接到不同根。事实上若 $U$ 内没有匹配边，匹配至多有 $m$ 条。若 $X$ 内有匹配边，又会多占一个外点。不同根下的两个外点之间不能有红边，所以模板唯一。II 中至多有 $\lfloor m/2\rfloor+2$ 条不交万能边，只有 $m=2$ 时能达到 $k$。此时一条在 $X$ 内，两条在 $U$ 内，后两条中恰一条接 $z$。III 无法容纳三条不交万能边。因此忽略标号和允许的换色，$k\ge4$ 时模板唯一，$k=3$ 时有两种。$k=3$ 时 I 有两个红度为一的点，II 没有这样的点且蓝度为一的点仅一个，故换色后仍可区分。
+
+\section{两种有标号计数}
+\subsection{每个指定图只计一次}
+令 $c_j,b_j,Q_j$ 分别为 $j$ 个标号点上的连通图、连通无桥图和无孤立点图数。置 $c_1=b_1=Q_0=1$。为便于复算，列出标准分量递推 \cite{hr,oeis}。记 $f_j=2^{\binom j2}$，按首个标号所在分量拆分或选择支撑集可得
+\[
+c_j=f_j-\sum_{i=1}^{j-1}\cb{j-1}{i-1}c_i f_{j-i},\qquad
+Q_j=f_j-\sum_{i=0}^{j-1}\cb ji Q_i.
+\]
+删去全部桥，设首点所在的块有 $a$ 点。大小为 $i$ 的分支有 $ai$ 种接法。按首个剩余标号所在的分支拆分，取 $P_a(0)=1$，得
+\[
+ P_a(t)=\sum_{i=1}^t\cb{t-1}{i-1}ai\,c_iP_a(t-i),\qquad
+ b_j=c_j-\sum_{a=1}^{j-1}\cb{j-1}{a-1}b_aP_a(j-a).
+\]
+令 $w_j$ 为允许的 $j$ 点分量数，取 $G(0,0;w)=1$，非法下标及其余零阶项均为零。$t>0$ 个标号点上秩为 $r$ 的图数为
+\[
+ G(t,r;w)=\sum_{i=1}^{\min(t,r+1)}\cb{t-1}{i-1}w_i G(t-i,r-i+1;w).
+\]
+于是低秩图、秩为 $k$ 的有桥图和小支撑图的数量依次为
+\[
+ L=\sum_{r<k,\ r\ge0}G(N,r;c),\quad J=G(N,k;c)-G(N,k;b),\quad H=\sum_{i=0}^m\cb Ni Q_i.
+\]
+忽略孤立点后，秩为 $k$ 时 A 对应一个有叶的 $k+1$ 点连通图，或一个 $k$ 点连通图加一条独立的边。$j\ge3$ 时指定的叶子之间不相邻，移去后余图仍连通。容斥给出有叶连通图数和满足 A 的图数
+\[
+ \ell_j=\sum_{i=1}^{j-1}(-1)^{i+1}\cb ji(j-i)^i c_{j-i},\qquad
+ A_N=\cb N{k+1}\ell_{k+1}+\cb N{k+2}\cb{k+2}2 c_k.
+\]
+对满足 B 但不满足 A 的图，余下两边组成三点路或匹配。分别在固定的 $m+3$ 和 $m+4$ 点支撑集上，新增数量为
+\[
+ p_m=\begin{cases}0&m=2,\\3\cb63 c_3-90&m=3,\\3\cb{m+3}3 c_m&m\ge4,\end{cases}
+\qquad d_m=\begin{cases}15&m=2,\\3\cb{m+4}4 c_m&m\ge3.\end{cases}
+\]
+当 $m=2$ 时，三点路加一条边已满足 A，六点的完美匹配有 15 种。当 $m=3$ 时，$\cb63\,3c_3$ 把两条三点路的情况算了两遍，需减去 $\cb63\,3^2/2=90$。其余情形可由阶数识别指定分量。令 $S_0=A_N+\cb N{m+3}p_m+\cb N{m+4}d_m$。由定理 \ref{main}，按 \eqref{tiers} 中度数从小到大的顺序，各档数量为
+\[
+ \boxed{\quad J-S_0,\qquad L-H+S_0,\qquad H.\quad}
+\]
+在奇数分界处，把 $1+\cb N2$ 个指定图从 $H$ 移到度数 $2k$ 一档。若 $n$ 为奇数并低于分界，只保留这 $1+\cb N2$ 个图，度数均为 $2k$。
+
+固定 $k$，令 $n\to\infty$。仅 $kK_2$ 取得最大支撑点数 $2k$，数量为 $(N)_{2k}/(2^k k!)$，其中 $(N)_j=N!/(N-j)!$。其余形状合计为 $O(N^{2k-1})$。因此均匀抽取可行的有标号 $F$ 时，若 $k\ge4$，则 $D=k$ 的概率趋于一。若 $k=3$，因 $3K_2$ 满足 B，则 $D=4$ 的概率趋于一。
+
+\subsection{统计所有补色}
+现在固定标号与红蓝顺序，每个安全模板的权为 $w^{|E(F)|}$，总和记为 $Z(w)$，令 $a=1+w$，$b=2+w$。除 $(6,6)$ 外，$\sS$ 的分割和颜色方向唯一。两个大块至少相交于 $q-m\ge4$ 点。若同向，则只属于一侧大块的点在交集中至少红接两点，违反另一分割的限制。若反向，则交集中每种颜色至多覆盖两条边。$\sT$ 的红图连通且二分，唯一确定无序分割。奇数分界处 $\sS$ 的 $R[U]$ 含三角形。
+
+令 $M_j=b^{\binom j2}$，$T_0=1$。以 $C_j'$ 记 $j$ 点上红图连通的模板权重和，$T_j$ 记 I 中 $j$ 个外点及其跨边的权重和。按首点所在红分量拆分，得
+\[
+ C'_j=M_j-\sum_{i=1}^{j-1}\cb{j-1}{i-1}C'_i M_{j-i},\quad
+ T_j=\sum_{i=1}^j\cb{j-1}{i-1}C'_i[1+q(b^i-1)]T_{j-i}.
+\]
+每个分量可无红跨边，也可选一个根并要求至少一条跨边可红。II 只需补入 $U$ 内恰有两条蓝边且恰一条接 $z$ 的情形。对角时取 $\epsilon=2$，其余取 $1$，按照定理 \ref{str} 将适用的项相加，
+\begin{align*}
+ Z_{\sS}&=\epsilon\cb Nm\left[\left(1+a\cb q2\right)T_m+
+ qM_m a^2(q-1)\cb{q-1}2\right],\\
+ Z_{\sT}&=\tfrac12\cb{4k-2}{2k-1}\left[1+a(2k-1)^2\right].
+\end{align*}
+六环对角出现 III 且有分割重复。按下节直接枚举另得
+\[
+ Z_{6,6}(w)=34104+93912w+86100w^2+28770w^3+2100w^4.
+\]
+
+\subsection{有限参数核对}
+\begin{table}[ht]\centering\small
+\caption{按 $D(F)$ 统计可行的有标号图 $F$。短横线表示零。}\label{tab}
+\begin{tabular}{@{}crrrrrr@{}}\toprule
+$(n,s)$&$N$&$D=4$&$D=5$&$D=6$&$D=7$&$D=8$\\\midrule
+$(6,6)$&7&2,170&22&--&--&--\\
+$(7,6)$&10&--&--&46&--&--\\
+$(8,6)$&9&10,542&37&--&--&--\\
+$(9,6)$&10&20,220&--&46&--&--\\
+$(10,6)$&11&36,300&56&--&--&--\\
+$(11,6)$&12&61,765&67&--&--&--\\
+$(8,8)$&10&4,725&343,140&526&--&--\\
+$(10,8)$&12&51,975&1,439,955&947&--&--\\\midrule
+$(9,8)$&14&--&--&--&--&92\\
+$(11,8)$&14&--&--&--&--&92\\
+$(12,8)$&14&315,315&4,720,716&1,548&--&--\\
+$(10,10)$&13&--&11,475,750&71,606,535&30,538&--\\\bottomrule
+\end{tabular}
+\end{table}
+程序 \texttt{anc/check.py} 用第 5.1 节的递推计算表 \ref{tab}。对前八行还从空图逐点生成普通安全染色的同构类，要求每步加入的顶点在新图中红度最小。逆向删除这样的点即可归纳证明穷尽性。候选双射逐对核验邻接关系。从每个红图出发，按边序给红边增加蓝色许可，若产生蓝色禁环就剪枝。每个模板把万能边全取红后得到唯一的普通红图，故每种补色按该红图的轨道大小加权，恰好统计有标号模板。
+
+每种颜色中，若一对点之间存在顶点数比目标环少一的同色简单路，就禁止 $v$ 同色接入这两个点。枚举符合条件的互斥邻集，再对每个 $F$ 同构类的所有模板取最大值。按 $N!/|\operatorname{Aut}(F)|$ 还原标号数。前八行按参数分别计数共 127 个同构类、$1{,}972{,}539$ 个有标号指定图，均无差异。固定颜色角色、仅允许顶点重标号时，$(8,6)$ 和 $(9,6)$ 的普通染色同构类数为 24 和 26，与 \cite{dz,sj} 一致。枚举日志见 \texttt{anc/audit.log}。在 $Z$ 的公式中仅特例多项式使用直接枚举。定理 \ref{main} 的证明不依赖这些搜索。
+
+\appendix
+\section{分割命题的证明}\label{app}
+\subsection{环上的换边}
+设 $C$ 为定向的红 $L$ 环，且全图无长度 $L+1$ 或 $L+2$ 的红环。记 $Y=V\bs V(C)$，对 $x\in Y$ 记 $S_x=N_R(x)\cap V(C)$，$Q_{xy}=S_x\cup S_y$。需要时以 $C$ 表示其顶点集。上标 $+$ 和 $-$ 表示后继、前驱，也用于集合。以下换边与 \cite[引理 9]{sun} 相关。
+\begin{lem}\label{switch}
+每个 $S_x$ 在环上独立，$S_x^+$ 和 $S_x^-$ 均为蓝团。对不同的 $x,y\in Y$，
+\[
+ |S_x^+\cap S_y|,\ |S_x^-\cap S_y|\le1,\qquad |Q_{xy}|\le\lfloor L/2\rfloor+1.
+\]
+若 $S_x$ 中一点与 $S_y$ 中一点在环上距离为一或二，则 $xy$ 为纯蓝。
+\end{lem}
+\begin{proof}
+插入 $x$ 即可证明独立性。若 $xy$ 为红，在空位插入 $xy$ 或用 $xy$ 替换一点均可导出矛盾，即得末句。取不同的 $a,b\in S_x$，断开 $aa^+,bb^+$ 并接入 $axb$。若能以红色的 $a^+b^+$ 或 $a^+yb^+$ 重连，逆走原环的一段就得到禁用的长环。反向即得前驱结论。因此 $Q_{xy}$ 至多诱导两条环边，而数关联次数知至少有 $2|Q_{xy}|-L$ 条。
+\end{proof}
+\begin{lem}\label{alt}
+若 $k\ge3$，$L\ge2k$ 且 $|Y|\ge k$，则 $B$ 含 $C_{2k}$。
+\end{lem}
+\begin{proof}
+把 $k$ 个外点排成圆周，在每个空位 $ij$ 放一个不同的 $C\bs Q_{ij}$ 点，候选数至少为 $\lceil L/2\rceil-1\ge k-1$。若无蓝环，Hall 定理迫使所有候选集相同，恰有 $k-1$ 点，且 $L=2k$。对连续排列的 $i,j,h$ 交换 $i,j$，两次保留空位 $ij$，故 $Q_{ij}=Q_{jh}=Q_{ih}$ 有 $k+1$ 点。其中有相邻两点，每点至少属于 $S_i,S_j,S_h$ 中的两个，违反独立性。
+\end{proof}
+
+\subsection{寻找比目标少一点的环}
+用到三条经典结论，亦见 \cite[引理 2、4、5]{zbc}。在 $t\ge6$ 点上，非二分图若边数超过 $(t-1)^2/4+1$，则含从三到最长环长的每种环 \cite{br}。这一阈值严格小于 $\tfrac12\binom t2$。由 Erdős--Gallai 定理 \cite{eg}，若边数超过 $(t-1)(a-1)/2$，则有长至少为 $a$ 的环。当 $t\ge6$ 时，图与补图之一有长至少为 $\lceil2t/3\rceil$ 的环 \cite{fls}。这里 $\overline R\subseteq B$ 且 $e(R)+e(B)\ge\binom t2$。应用普通 Ramsey 界时可给万能边任选一种颜色。
+
+\step{偶数 $n>2k$。}若有红 $C_{n+1}$，则二步弦全蓝，组成同阶的蓝奇环。在这些点上两图均有 Hamilton 环且非二分，较密者必含目标环，矛盾。由 $R(C_{n-2},C_{2k})=n+k-3$ 得红 $C_{n-2}$。若无红 $C_{n-1}$，则环外恰有 $k$ 点，可用引理 \ref{alt} 导出矛盾。因此有满足引理 \ref{switch} 条件的红 $C_{n-1}$。
+
+\step{奇数 $n>2k$。}若 $R$ 二分，两个蓝团各至多 $2k-1$ 点，只能取等且 $n\le3k$。若两条蓝跨边共端点，可用对侧的覆盖路闭合。若不交，则用两侧分别含 $2$ 和 $2k-2$ 点的路闭合。两者均产生蓝 $C_{2k}$，故得 $\sT$。
+
+若 $B$ 二分，两侧为红团 $A,D$，设 $|A|\ge|D|$，则 $2k-1\le|A|\le n-1$ 且 $|D|\ge k-1$。若 $|A|=n-1$，每个 $D$ 点至多红接一个 $A$ 点。若有 $k$ 个这样的点，每个空位有 $n-3\ge k$ 个选择，可成蓝交替环。因此 $|D|=m$，得到分割。若 $|A|\le n-2$，则 $|D|\ge k$ 且 $2\le n-|A|\le |D|$。两条不交红跨边能闭合 $A$ 的覆盖路和 $D$ 中的 $n-|A|$ 点路。故红跨边集中在一点，为避免蓝 $K_{k,k}$ 必有 $|D|=k$ 且中心 $z\in D$。由 $N\ge n+k-2$ 得 $|A|=n-2$。取 $U=A\cup\{z\}$，$X=D\bs\{z\}$。两种分割均要求 $N=q+m$。
+
+若两图均非二分，蓝边超过一半时，由 $N\ge4k-2$ 和上述密度定理得蓝 $C_{2k}$。故红边至少占一半，红图最长环长小于 $n$。由 $R(C_{n-1},C_{2k})=n+k-2$ 得红 $C_{n-1}$。若 $n<3k$，环外至少有 $k$ 点，与引理 \ref{alt} 矛盾。否则恰有 $m$ 点。
+
+\step{对角 $n=2k$。}此时 $N=3m+1$ 且 $\lceil2N/3\rceil=2m+1$。若有长于 $2m+2$ 的单色环，取其中最短的一条。奇长时由最短性和上述二步弦论证排除。若长为 $2l$，二步和三步弦都只能取另一色。该色中有环
+\[
+ 0,\,2l-2,\,2l-4,\,\ldots,\,2,\,2l-1,\,2l-3,\,\ldots,\,3,\,0
+\]
+只遗漏顶点 $1$，违反最短性。故最长单色环长为 $2m+1$。把它的颜色称为红。对角情形下，只要找到 $2m+1$ 点的蓝色 Hamilton 连通子图也足够，因为每个外点在其中至多蓝接一点，换色即可。
+
+\subsection{两个目标不等长}
+尚需处理长为 $L=n-1\ge2m+3$、$|Y|=m$ 的红环。我们证明 $U=C$，$X=Y$ 可行。若 $|S_x|\ge3$，从 $S_x^+$ 或 $S_x^-$ 选一个蓝三角形 $D$。由引理 \ref{switch}，每个外点至少蓝接其中两点。将 $Y$ 排成一列，每个空位 $ij$ 从 $C\bs(D\cup Q_{ij})$ 选点。$m-1$ 个空位各有至少 $\lceil L/2\rceil-4\ge m-2$ 个候选。令 $x$ 排第一、$y$ 排第二，可以使该空位多一个选择。若 $Q_{xy}$ 在环上独立，其大小至多为 $\lfloor L/2\rfloor$。否则选取方向和三角形，使 $D$ 包含一个与 $S_x$ 相邻的 $S_y$ 点。两者都有 $|Q_{xy}\bs D|\le\lfloor L/2\rfloor$。最后填这一处。两端接到 $D$ 中不同的点，经第三点闭合，即得蓝 $C_{2k}$。
+
+现在所有 $|S_i|\le2$。设 $S_x=\{a,b\}$。若间距至少三，两对平移点给出不交蓝边。$x$ 蓝接四端，其他每个外点至少蓝接每条边的一端。在 $Y$ 的循环次序中，把两条蓝边分别放在 $x$ 与两侧外点之间，$m=2$ 时两侧是同一外点。$m\ge3$ 时余下每个空位至少有 $L-8\ge m-2$ 个选择。若间距为二，令 $a^+=u=b^-$。只要另一外点蓝接某端，就可用蓝路 $a^-ub^+$ 连接它与 $x$。当 $m\ge3$ 或 $m=2,L\ge8$ 时，余下每处至少有 $L-7\ge m-1$ 个选择。当 $m=2,L=7$ 时，编号使 $a=0,b=2$，未用的相邻两点 $4,5$ 至少有一个可用。若其他外点均不蓝接这条路的两端，则其红邻集恰为 $\{a^-,b^+\}$，距离至少为三，回到前一情形。各支均产生蓝色禁环。
+
+\subsection{等长时外点有至少三个同色邻点}
+取 $L=2m+1$，设 $|S_x|\ge3$，故 $m\ge3$。沿用上节的三角形 $D$ 与线性排列。每个候选集现在至少有 $m-3$ 点。若两个不同空位对应的并集 $Q,Q'$ 满足 $|Q\bs D|,|Q'\bs D|\le m$，则各至少有 $m-2$ 个选择。任取 $m-2$ 个候选集必含二者之一，更小的子族也满足 Hall 条件。因全部选出会产生蓝环，所有候选集的并至多有 $m-2$ 点。于是
+\begin{equation}\label{hall}
+ Q\bs D=Q'\bs D,\qquad |Q\bs D|=m .
+\end{equation}
+
+若定向后 $a\in S_x$，$b=a^+\in S_y$，取含 $b$ 的 $D\subseteq S_x^+$。对每个 $z\in Y\bs\{x,y\}$，把 $x,y,z$ 连排。两个并集均含 $b$，由 \eqref{hall} 得 $Q_{xy}=Q_{yz}=Q$，大小为 $m+1$，与 $D$ 均仅交于 $b$。所有邻集都在 $Q$ 内，除 $S_y$ 外均含 $a$ 而不含 $b$。若 $|S_y|\ge3$，对 $y,x$ 反向重做便迫使 $b\in S_z$，矛盾。
+
+若 $S_y=\{b\}$，其余邻集均等于 $T=Q\bs\{b\}$。这个奇环最大独立集的相邻选点距离除一处为三外均为二。因此 $T^+$ 和 $T^-$ 为覆盖 $W=C\bs T$ 的两个 $m$ 点蓝团，合起来至多遗漏 $W$ 内一条边。由距离一和二的规则，$Y$ 也是蓝团。$Y,W$ 之间仅可能缺蓝边 $yb$。故 $Y\cup W$ 至多缺两条蓝边，由度数和判据知其蓝色 Hamilton 连通。
+
+若 $S_y=\{b,c\}$，则 $c^-\notin Q$，否则 $a,c^-\in S_x$ 违反引理 \ref{switch}。取 $p\in S_x^+\bs\{b,c^-\}$，故 $p\notin Q$。取不同的 $z,w\in Y\bs\{y\}$，可得蓝段 $z,c^-,a,y,p,b,w$，其中 $ac^-$ 在 $S_y^-$ 中，$pb$ 在 $S_x^+$ 中。把 $z,y,w$ 连排成圆周的一段，用 $(C\bs Q)\bs\{c^-,p\}$ 的 $m-2$ 点填其余空位即矛盾。
+
+最后设其余邻集均不与 $S_x$ 相邻。则每个 $Q_{xy}$ 独立且与 $D$ 不交。连排 $y,x,z$ 并使用 \eqref{hall}，得所有 $Q_{xy}$ 均为同一个 $m$ 点独立集 $T$。现在所有并集均包含于 $T$。对任一指定空位和另一空位应用 \eqref{hall}，得所有 $Q_{ij}=T$。每点至多被一个邻集遗漏，因 $m\ge3$，$T$ 中每两点必同属某个 $S_i$。于是 $T^\pm$ 仍给出两个覆盖 $W=C\bs T$ 的蓝团，至多缺一条边。$Y,W$ 之间全蓝。在 $Y\cup W$ 中，$Y$ 内非邻点度数和至少为 $2(m+1)$，$W$ 内则至少为 $2(2m-1)$。由判据仍可换色。
+
+\subsection{等长时外点至多有两个同色邻点}
+现在可以假设对\textbf{每一条}最长单色环，每个外点在环上的同色邻集至多有两点。若没有二元邻集则已得分割。设 $S_x=\{a,b\}$，先取 $m\ge3$。
+
+\step{距离二。}记 $a^+=u=b^-$，$l=a^-$，$t=b^+$。当 $m\ge4$ 时，用蓝路 $lut$ 连接 $x$ 和另一个蓝接某端的外点 $y$。若没有这样的点，其余邻集全为 $\{l,t\}$，距离至少三，转入下段。否则沿从 $y$ 回到 $x$ 的次序填 $m-1$ 个空位。每处至少有 $2m-6$ 个选择，$m\ge5$ 时足够。$m=4$ 时若失败，三组候选只能是同一对点。因此每对相邻外点的邻集之并都从未预留的六个环点中删去相同的四点。沿返回次序，外点邻集必为 $A,B,A,B$，其中 $A,B$ 是不交二元集。交换中间两点得到 $A,A,B,B$，首个空位至少有四个选择，其余各至少两个，满足 Hall 条件。
+
+当 $m=3$ 时，在红环上用 $x$ 替换 $u$。新外点 $u$ 已红接 $a,b$，由对所有最长环的假设，$u$ 蓝接 $P=C\bs\{a,b,u\}$ 的全部点。另两外点记为 $y,z$，尽量使 $|S_y\cap P|\le1$。选 $i\in P\bs S_z$，再选 $j\in C\bs(\{i,u\}\cup S_y\cup S_z)$，后一集合非空。若两个邻集均含两个 $P$ 点，就取 $j=a$。前一种情形 $P\bs\{i,j\}$ 至少余两点，$y$ 至多漏一点。后一情形至少余三点，$y$ 至多漏两点。故可在其中取不同的 $p,q'$ 使 $yp$ 蓝。此时 $xizjypuq'x$ 为蓝八环。
+
+\step{距离至少三。}给两条不交的平移蓝边定向，构成蓝段 $ypq'xrtz$，其中 $y,z\in Y\bs\{x\}$ 互异。余下 $m-2$ 个空位各有至少 $2m-7$ 个选择，$m\ge5$ 时足够。$m=4$ 时把第四个外点 $w$ 放在 $z,y$ 之间。记未预留的五点为 $P$，两组候选 $P\bs(S_i\cup S_w)$，$i=y,z$ 均非空。若并集只有一点，二者均删去相同四点，故 $S_y=S_z$ 是与 $S_w$ 不交的二元集。交换 $w,y$ 再重新定向。此时空位 $zy$ 至少有三个选择，另一处至少一个。
+
+当 $m=3$ 时，由前一情形可设每个二元邻集的间距都是三。给七环编号使 $S_x=\{0,3\}$。余下 $0,3,5$ 三点中只要有一点未被 $S_y\cup S_z$ 覆盖，即可闭合。否则不妨设 $5\in S_z$，则 $0,3\notin S_z$，故 $S_y=S_x$。改把 $z$ 放在两条平移蓝边中间，分别定向使 $z$ 蓝接相应端点。$x,y$ 都蓝接四端，并可经 $5$ 连通。
+
+\step{五环，$m=2$。}编号使 $S_x=\{0,2\}$，另一外点记为 $y$。在 $H=\{x,y,1,3,4\}$ 中，$1$ 蓝接 $3,4$，$x$ 蓝接这三点。由平移交集界和独立性，$y$ 在 $1,3,4$ 中至多红接一点，若有则 $xy$ 蓝。故 $H$ 中可能缺的蓝边为 $34$ 以及 $xy,y1,y3,y4$ 中至多一条。只缺一边或缺两条不交边时可用度数和判据。否则由对称性设缺 $34,3y$。此时 $2y$ 蓝，由蓝路 $y,1,3,x,4$ 知 $24$ 只能红。若 $0y$ 红则有红环 $0,x,2,4,3,y,0$，故 $0y$ 也蓝。此外还有三条蓝路
+\[
+ y,4,x,3,1\qquad y,4,1,3,x\qquad y,4,x,1,3
+\]
+覆盖其余所有终点。因此 $0,2$ 均不能在 $H$ 中有第二个蓝邻点。换色并取 $H$ 为大块，分割命题得证。\hfill$\square$
+
+\section{其余环对的可行判据}\label{other}
+以下补全其余参数的可行判据。最后一列只指普通星临界数。$M$ 表示任意匹配，允许为空，各图均补孤立点至 $N$ 阶。
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+$(n,s)$&$N$&可行的 $F$&$r_*$\\\midrule
+$(3,3),(4,4)$&5&$|E(F)|=0$&5\\
+$s$ 为奇数，$n\ge4$&$2n-2$&$|E(F)|\le1$&$n+1$\\
+$(5,4)$&6&$|E(F)|\le1$&5\\
+$s=4,\ n\ge6$&$n$&$M\ \yes\ M\sqcup P_3$&5\\\bottomrule
+\end{tabular}
+\end{center}
+
+\step{奇数 $s$，$n\ge4$。}若两色均非二分，则边数超过一半的一色由 Erdős--Gallai 定理有长至少为 $n$ 的环，再用 Brandt 定理得到目标环。若各占恰好一半，则用 $\lceil2N/3\rceil\ge n$ 和 Brandt 定理。故其中一色二分。若蓝图二分，则两侧必为 $n-1$ 点红团。若红图二分，则 $n=s$ 且两色互换。两条团色跨边会闭合出一个 $n$ 点环：若共端点，使用一侧的覆盖路；若不相交，使用两侧分别含 $2$ 和 $n-2$ 点的路。因此团色至多跨组一次，任一指定单边均可作为该边。这是在普通均分结构 \cite{zbc,han} 中允许一条万能跨边。
+
+在普通问题中，新点在每团至多用团色接一点。若 $s\ge5$，由每侧取 $(s-1)/2$ 点的交替路论证，另一色不能同时接到两团。若 $s=3$，在二分图色中每对分属两侧的邻点都必须构成唯一缺失的跨边，该色同时接入两团时总度数至多四。故度数至多为 $n$。让跨边全取二分图色，新点以该色接满一侧，再以团色接对侧一点即达 $n$。
+
+\step{环对 $(5,4)$。}附录 \ref{app} 中奇数 $n$ 的二分论证对 $k=2$ 仍适用，只有均分结构能达到六点。若两色均非二分，同一密度论证和 $R(C_4,C_4)=6$ 给出红四环且无更长红环。记外点为 $x,y$。若环上有两个公共蓝邻点即可闭环。否则由引理 \ref{switch} 得 $|Q_{xy}|=3$，由对称性可设 $S_x=\{0,2\}$，$S_y=\{1\}$。由平移及距离规则，此时 $y,3,1,x,y$ 为蓝四环。因此只剩均分结构。
+
+\step{短四环，$n\ge6$。}把万能边全取红。由 Wu、Sun 和 Radziszowski \cite[定理 1]{wu}，存在红度至多一的点 $v$，恢复模板不改变红度。若 $v$ 蓝接其余所有点，为避免蓝四环，其余蓝边必为匹配，且至多一条万能边接 $v$。若 $v$ 在蓝色中漏掉 $z$，则 $v$ 不接万能边，除 $v,z$ 外的蓝边为匹配，$z$ 在其中至多蓝接一点。两种情形均得到表中形状。反过来，若有三点路就取其一个端点为 $v$，否则任选。令接 $v$ 的普通边蓝，其余普通边红。则 $v$ 红度至多一，去掉 $v$ 后蓝边为匹配。表中涉及四环的普通星临界数均引自 \cite[定理 2]{wu}。
+
+\step{五点宿主。}若有万能边，必有一色至少六边，记为红。取最大红度顶点，其度至少三。对三角形，度四时为避红三角形至多有四条红边，度三时三个邻点构成蓝三角形。对四环，度三时邻集内至多有一条红边，最后一点在其中至多红接一点，总计至多五边。度四时余下红边是匹配，必为完美匹配，留下蓝四环。空指定图用互补五环即可。对三角形，复制一个点而不连接原点与复制点可得安全度数四，再由 $R(C_3,C_3)=6$ 即得结论。
+
+\section*{AI 使用与人类理解声明}
+OpenAI 的 ChatGPT 生成了论文的大部分文本，并深度参与论证发展、文献检索、证明审查、计算核验的编写与执行及 Lean 形式化。人类贡献者理解部分内容，并不声称已由人类独立核验整篇论文。
+
+\step{形式化范围。} Lean 4.19.0 开发项目使用标准库。入口 \texttt{A5Manuscript.lean} 导入 \texttt{A5.HFS.mainUnconditional}（定理 \ref{main}）和 \texttt{A5.paperStructure}（定理 \ref{str}）。项目还覆盖匹配与障碍结论、两种计数、有限目录及附录 \ref{other} 的其余环对。\texttt{anc/clean-build.log} 记录了干净构建：1,919 个项目模块全部编译，631 项必查公理审计全部通过。这核验的是形式化的陈述，不代表自然语言叙述、文献归属或搜索实现都被证明正确。
+
+\step{复现。} 在预印本的 \texttt{anc/} 内运行 \texttt{python restore.py}，从 UTF-8 JSON Lines 恢复模块并核验哈希。在得到的 \texttt{A5-Lean/} 中使用固定版本 Lean 及 UTF-8 模式的 Python 3.10 或更新版，运行 \texttt{python verify\_current.py}。源码子集保留所有构建输入，其恢复清单仅列这些输入。本仓库同时提供展开的源码与原始复建凭证。
+
+\begingroup\footnotesize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{br} S. Brandt. A sufficient condition for all short cycles. \emph{Discrete Appl. Math.} 79 (1997), 63--66.
+\bibitem{wild} N. Crawford, A. Dawkins, E. Heath, O. Henderschedt and C. Schwieder. Wild-matching Ramsey numbers. \href{https://arxiv.org/abs/2612.40025}{arXiv:2612.40025} (2026).
+\bibitem{dz} T. Dzido. \href{https://annals-csis.org/Volume_37/drp/pdf/8192.pdf}{Star-critical Ramsey numbers for hexagon}. \emph{Ann. Comput. Sci. Inf. Syst.} 37 (2023), 75--80.
+\bibitem{eg} P. Erdős and T. Gallai. On maximal paths and circuits of graphs. \emph{Acta Math. Acad. Sci. Hungar.} 10 (1959), 337--356.
+\bibitem{template} V. Falgas-Ravry, K. O'Connell and A. Uzzell. Multicolour containers, extremal entropy and counting. \href{https://arxiv.org/abs/1801.05195}{arXiv:1801.05195} (2018).
+\bibitem{fls} R. J. Faudree, L. Lesniak and I. Schiermeyer. \href{https://www.sciencedirect.com/science/article/pii/S0012365X08003737}{On the circumference of a graph and its complement}. \emph{Discrete Math.} 309 (2009), 5891--5893.
+\bibitem{fs} R. J. Faudree and R. H. Schelp. \href{https://doi.org/10.1016/0012-365X(74)90151-4}{All Ramsey numbers for cycles in graphs}. \emph{Discrete Math.} 8 (1974), 313--329.
+\bibitem{gal} P. Gallego Chacón. Wild-matching Ramsey numbers for cycles. Version 2.0.2, \href{https://zenodo.org/records/25691504}{Zenodo record 25691504} (2026).
+\bibitem{hr} P. Hanlon and R. W. Robinson. \href{https://doi.org/10.1016/0095-8956(82)90048-X}{Counting bridgeless graphs}. \emph{J. Combin. Theory Ser. B} 33 (1982), 276--305.
+\bibitem{han} M. Hansson. \href{https://doi.org/10.1016/j.dam.2017.12.019}{Generalised Ramsey numbers for two sets of cycles}. \emph{Discrete Appl. Math.} 238 (2018), 86--94.
+\bibitem{hook} J. Hook and G. Isaak. \href{https://www.sciencedirect.com/science/article/pii/S0166218X10003902}{Star-critical Ramsey numbers}. \emph{Discrete Appl. Math.} 159 (2011), 328--334.
+\bibitem{purple} T. Lesgourgues, A. Liebenau and N. Taylor. Ramsey with purple edges. \href{https://arxiv.org/abs/2505.01034}{arXiv:2505.01034} (2025).
+\bibitem{oeis} OEIS Foundation Inc. \emph{The On-Line Encyclopedia of Integer Sequences}. Entries \href{https://oeis.org/A001187}{A001187}, \href{https://oeis.org/A006129}{A006129}, \href{https://oeis.org/A059166}{A059166}, \href{https://oeis.org/A095983}{A095983} and \href{https://oeis.org/A143543}{A143543}.
+\bibitem{ro} V. Rosta. On a Ramsey-type problem of J. A. Bondy and P. Erdős, I and II. \emph{J. Combin. Theory Ser. B} 15 (1973), 94--120.
+\bibitem{sj} Z. Shao and H. Jiang. Hamilton-connected cores and five cycle--wheel Ramsey numbers. \href{https://arxiv.org/abs/2609.39508}{arXiv:2609.39508} (2026).
+\bibitem{sun} Y. Sun and Y. Zhang. \href{https://doi.org/10.7151/dmgt.2599}{Star-critical Ramsey numbers of cycles revisited}. \emph{Discuss. Math. Graph Theory} 46 (2026), 225--235.
+\bibitem{wu} Y. Wu, Y. Sun and S. P. Radziszowski. \href{https://www.sciencedirect.com/science/article/pii/S0166218X15000049}{Wheel and star-critical Ramsey numbers for quadrilateral}. \emph{Discrete Appl. Math.} 186 (2015), 260--271.
+\bibitem{zbc} Y. Zhang, H. Broersma and Y. Chen. \href{https://ris.utwente.nl/ws/portalfiles/portal/6412631/DAMpaper-Ramsey2016.pdf}{On star-critical and upper size Ramsey numbers}. \emph{Discrete Appl. Math.} 202 (2016), 174--180.
+\end{thebibliography}
+\endgroup
+
+\end{document}

@@ -1,0 +1,153 @@
+'A5.balancedUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.localUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.orbitIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.balancedMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.topMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.rankCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.rootedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.feasibleOfRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.typeIIrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.typeIIIrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.rankStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.lowStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.topStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.specialStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.balancedStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.minimalCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.Table.row01' does not depend on any axioms
+'A5.Table.row02' does not depend on any axioms
+'A5.Table.row03' does not depend on any axioms
+'A5.Table.row04' does not depend on any axioms
+'A5.Table.row05' does not depend on any axioms
+'A5.Table.row06' does not depend on any axioms
+'A5.Table.row07' does not depend on any axioms
+'A5.Table.row08' does not depend on any axioms
+'A5.Table.row09' does not depend on any axioms
+'A5.Table.row10' does not depend on any axioms
+'A5.Table.row11' does not depend on any axioms
+'A5.Table.row12' does not depend on any axioms
+'A5.successor' depends on axioms: [propext, Quot.sound]
+'A5.propagate' depends on axioms: [propext, Quot.sound]
+'A5.closeChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.closeStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.cliqueChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.insertChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.faultHead' depends on axioms: [propext]
+'A5.badMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.densePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.interiors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.denseForbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.chainAdd' does not depend on any axioms
+'A5.weave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.gapTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.crossForbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.tSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.tRed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.tPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.crossOfOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.sPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.singleSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.balancedClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.finishGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.fromInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.blueIncident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.blueSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.redDetour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.blockedEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.seats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.blockedCross' does not depend on any axioms
+'A5.upperSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.middleStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.uniqueRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.middleNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.regularRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.blockCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.unchanged' depends on axioms: [propext, Quot.sound]
+'A5.swapDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.tightTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.toTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.splitWith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.fromTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.testsIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.forgetStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.zeroStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.feasibleIffStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.regBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.boundOfStructure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.balancedResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.rankFromBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.rankResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.Walk.concat' does not depend on any axioms
+'A5.Walk.flip' does not depend on any axioms
+'A5.Walk.same' does not depend on any axioms
+'A5.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.connectedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.wideIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.simpleDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.bridgeIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.labelsOfI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.closedOfSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.regularOfDense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.regularOfLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.classificationOfPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.prescribedStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.pairEdge' does not depend on any axioms
+'A5.denseThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.twoList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.sixLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.tripleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.resolveWild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.sixBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A5.mainConditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+def A5.Inputs : {V : Type} → A5.Graph V → Nat → Nat → Prop :=
+fun {V} F n k =>
+  (7 ≤ n → A5.PartitionTheorem F n k) ∧
+    (n = 6 → ¬A5.Single F → A5.SixPartition F) ∧ (n = 6 → A5.Single F → A5.OrdinarySix V)
+def A5.PartitionTheorem : {V : Type} → A5.Graph V → Nat → Nat → Prop :=
+fun {V} F n k =>
+  ∀ (R B : A5.Graph V),
+    A5.Safe F R B n (2 * k) →
+      n % 2 = 1 ∧ n ≤ 3 * k ∧ Nonempty (A5.TShape R B k) ∨
+        (n % 2 = 0 ∨ 3 * k ≤ n) ∧ (Nonempty (A5.Large R B n k) ∨ n = 2 * k ∧ Nonempty (A5.Large B R n k))
+def A5.SixPartition : {V : Type} → A5.Graph V → Prop :=
+fun {V} F => ∀ (R B : A5.Graph V), A5.Safe F R B 6 6 → A5.SixShape R B ∨ A5.SixShape B R
+def A5.OrdinarySix : Type → Prop :=
+fun V => ∀ (d : Nat), A5.Attains (fun x x => False) 6 6 d → d ≤ 5
+def A5.Tiers : {V : Type} → A5.Graph V → Nat → Nat → Prop :=
+fun {V} F n k =>
+  (A5.SmallSupport F (n - 1) → A5.Maximum F n (2 * k) (k + 2)) ∧
+    (¬A5.SmallSupport F (n - 1) →
+      (A5.Wide F (n - 1) → A5.Maximum F n (2 * k) (k + 1)) ∧
+        (¬A5.Wide F (n - 1) →
+          (A5.TestA F k ∨ A5.TestB F k → A5.Maximum F n (2 * k) (k + 1)) ∧
+            (¬(A5.TestA F k ∨ A5.TestB F k) → A5.Maximum F n (2 * k) k)))
+def A5.TestA : {V : Type} → A5.Graph V → Nat → Prop :=
+fun {V} F k =>
+  ∃ a b l,
+    A5.Bridge F a b ∧ l.Nodup ∧ l.length = k ∧ A5.Supported (A5.dropEdge F a b) l ∧ A5.ConnectedOn (A5.dropEdge F a b) l
+def A5.TestB : {V : Type} → A5.Graph V → Nat → Prop :=
+fun {V} F k =>
+  ∃ z t d e l,
+    l.Nodup ∧
+      l.length = k - 1 ∧
+        ¬z ∈ l ∧
+          ¬t ∈ l ∧
+            ¬d ∈ l ∧
+              ¬e ∈ l ∧
+                z ≠ d ∧
+                  z ≠ e ∧
+                    F z t ∧
+                      F d e ∧
+                        A5.Supported (A5.dropEdge (A5.dropEdge F z t) d e) l ∧
+                          A5.ConnectedOn (A5.dropEdge (A5.dropEdge F z t) d e) l
+A5.mainConditional {V : Type} [DecidableEq V] (H : A5.Host V) {F : A5.Graph V} (sf : A5.Simple F) {k n : Nat}
+  (hk : 3 ≤ k) (hn : 2 * k ≤ n) (order : H.all.length = A5.CriticalSize n k) (input : A5.Inputs F n k) :
+  (n % 2 = 1 ∧ n < 3 * k → (A5.Feasible F n k ↔ A5.Single F) ∧ (A5.Single F → A5.Maximum F n (2 * k) (2 * k))) ∧
+    (¬(n % 2 = 1 ∧ n < 3 * k) →
+      (A5.Feasible F n k ↔ A5.RankTest F (n - 2)) ∧
+        (n % 2 = 1 ∧ n = 3 * k ∧ A5.Single F → A5.Maximum F n (2 * k) (2 * k)) ∧
+          (¬(n % 2 = 1 ∧ n = 3 * k ∧ A5.Single F) → A5.RankTest F (n - 2) → A5.Tiers F n k))
